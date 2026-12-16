@@ -1,0 +1,6 @@
+{
+  "rental": { "pos": "isim/sıfat", "tr": "kiralama, kira, kiralık" },
+  "swap": { "pos": "fiil/isim", "tr": "değiş tokuş etmek, takas etmek, takas" },
+  "toothbrush": { "pos": "isim", "tr": "diş fırçası" },
+  "weekday": { "pos": "isim", "tr": "hafta içi bir gün" }
+}

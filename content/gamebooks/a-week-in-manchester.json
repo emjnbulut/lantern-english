@@ -1,0 +1,519 @@
+{
+  "id": "a-week-in-manchester",
+  "type": "gamebook",
+  "title": "A Week in Manchester",
+  "author": "Lantern Original",
+  "level": "B1",
+  "genre": "comedy",
+  "summaryTr": "Manchester’daki ilk haftanda bir oda bulman, ilk İngilizce dersini atlatman ve cuma günü bir kafede iş görüşmesine yetişmen gerekiyor. Bavulun ise şehri kendi başına gezmeye çıkmış bile.",
+  "roleTr": "Sen bir yıllık İngilizce kursu için İzmir’den Manchester’a gelen bir Türk öğrencisin.",
+  "start": "first-bus",
+  "nodes": {
+    "first-bus": {
+      "paragraphs": [
+        "On Monday morning you arrive in Manchester with a toothbrush, a passport and one clean sock. The other sock is flying to Scotland.",
+        "“It's on the plane to Scotland?” you ask the woman at the airport. “Yes, your whole suitcase,” she says. “We'll send it to your address tonight.” You give her the address of Mrs Patel, who has agreed to take the bag. She has a room to rent. You really hope you like that room.",
+        "You've come from Izmir in Turkey for a year of English classes. You've even got an interview for a part-time job. On the bus you play a message from Leo, the café manager. “Friday at three, inside the old swimming pool. There are two entrances. Use the one with the clock that runs ten minutes fast. See you then!”",
+        "Outside, a sign says Park Road. You need Park Street. Your map says you're almost there, but the little blue dot is in a river. A little sign above the driver's seat says, “Your driver today is Joe.”"
+      ],
+      "choices": [
+        { "text": "Could you tell me where to get off, Joe?", "to": "the-bell", "set": "joe" },
+        { "text": "I'll follow the map on my phone.", "to": "the-blue-dot" }
+      ]
+    },
+    "the-bell": {
+      "paragraphs": [
+        "“Park Street? Sit near the front and I'll give you a shout,” says Joe. You move your bag so a woman can sit down. “Thanks for asking me while we're still at the stop,” he adds. “Most people ask when we're halfway round a corner.”",
+        "You spend the next few minutes waiting for a shout. When it comes, it's a very quiet “Here you are.” You almost miss it.",
+        "“Thanks, Joe. See you on Friday, I hope.” You tell him about the interview. He points out a brick building across the canal. “That's the old pool. This bus stops at both ends of it.”",
+        "At number sixteen, Mrs Patel opens the door with a tape measure round her neck. “Come in! Do you like yellow? I'm making curtains. What's the weather like in Izmir? Sorry, you probably have questions too.” She takes a deep breath and waits."
+      ],
+      "choices": [
+        { "text": "Does the rent include the bills?", "to": "bills" },
+        { "text": "Could I try the desk upstairs?", "to": "desk" }
+      ]
+    },
+    "the-blue-dot": {
+      "paragraphs": [
+        "The blue dot jumps out of the river and lands on a bridge. You press the bell, get off and follow it for ten minutes. At the end of the bridge you find a very familiar bus stop.",
+        "“Excuse me, is Park Street near here?” you ask a man with a tiny dog. He looks down. “How far do you feel like going today?” For a second you think he's asking you.",
+        "The dog takes you across the road and through a narrow passage between two shops. The man points to number sixteen. “There you go. We usually stop here anyway. She keeps biscuits by the door.”",
+        "Mrs Patel opens the door and gives the dog a biscuit. She offers you one too, from a different tin. By the time you finish it, you know all about her new yellow curtains. You still know very little about the room."
+      ],
+      "choices": [
+        { "text": "Does the rent include the bills?", "to": "bills" },
+        { "text": "Could I try the desk upstairs?", "to": "desk" }
+      ]
+    },
+    "bills": {
+      "paragraphs": [
+        "Mrs Patel puts the rental agreement on the kitchen table. “Heating, water and electricity are all included. You can use the washing machine too. Can you read that last line for me? My glasses are upstairs.”",
+        "“Please don't leave wet clothes on the piano.” You look around the kitchen. “Where's the piano?” She looks at the paper. “Oh dear. That's the agreement for my old house.”",
+        "You both check the address on the new copy. Sixteen Park Street. You like the room upstairs, so you sign and she gives you a key. That evening the airline sends a photo of your suitcase outside sixteen Park Road. There's a loaf of bread in the window.",
+        "On Tuesday you take the photo to a phone shop. You need a local number to sort this out. Two monthly plans cost the same. One gives you more calls. The other gives you enough data to use maps and make video calls all over town."
+      ],
+      "choices": [
+        { "text": "I'll take the one with more calls.", "to": "calls" },
+        { "text": "I'd like the extra data, please.", "to": "data" }
+      ]
+    },
+    "desk": {
+      "paragraphs": [
+        "You sit down at the desk and open your notebook. The desk moves towards the window. You pull it back and try again. “Does it always do that?” you ask.",
+        "“Only since I put wheels on it,” says Mrs Patel. “It's lovely when you want to eat in bed.” You find a little black button on each wheel. One click and you have a place to study.",
+        "The rent includes all the bills. You read the agreement, sign it and put your new key in your pocket. That evening a photo arrives from the airline. Your suitcase is outside a shop with bread in the window. Right number, wrong address. You live at sixteen Park Street. The photo says sixteen Park Road.",
+        "On Tuesday a man in a phone shop shows you two monthly plans for the same price. You need a local number today. Would you prefer more calls or extra data for maps and video calls?"
+      ],
+      "choices": [
+        { "text": "I'd like the extra data, please.", "to": "data" },
+        { "text": "I'll take the one with more calls.", "to": "calls" }
+      ]
+    },
+    "calls": {
+      "paragraphs": [
+        "“Can I keep this number if I change my plan?” you ask. The assistant says yes and helps you put the new SIM card in your phone. Your first local call lasts twenty minutes. For nineteen of them you listen to a happy little song about flying.",
+        "“I'm afraid there's been a mistake,” you say when a woman finally answers. “My bag went to Park Road. Could you check the address, please?”",
+        "She rings the bakery in the photo. When she comes back, she has some good news. The baker has taken your suitcase inside. He's put it somewhere safe, between two enormous bags of flour.",
+        "“You can pick it up today if you show him your passport. Or we can bring it to your house on Saturday. That's the first day we can promise a time.” Mrs Patel can take it in for you. Your best shirt is in that bag. So is a small present from home."
+      ],
+      "choices": [
+        { "text": "I'll pick it up today.", "to": "bakery" },
+        { "text": "Saturday is fine. Please bring it to Park Street.", "to": "first-class", "set": "saturday" }
+      ]
+    },
+    "data": {
+      "paragraphs": [
+        "“Is there a charge if I go over the limit?” you ask. The assistant explains how to turn off extra spending. She puts a new SIM card in your phone. A minute later you're outside, looking for bread on a map.",
+        "There are three bakeries on Park Road. You send the airline your photo and ask for the full name of the shop. Then you use your new number to make a video call to the baker. “Could I see the bag, please? Mine has a little red boat on the side.”",
+        "For a moment you see a very close view of an ear. Then you see the boat. The baker is happy to keep the bag until you can get there with your passport.",
+        "The airline offers to bring it to your door on Saturday. Mrs Patel has offered to take it in. You could use the afternoon to buy a shirt for Friday instead. Still, there's something in that bag you can't buy here."
+      ],
+      "choices": [
+        { "text": "Please deliver it on Saturday.", "to": "first-class", "set": "saturday" },
+        { "text": "I'll come and get it this afternoon.", "to": "bakery" }
+      ]
+    },
+    "bakery": {
+      "paragraphs": [
+        "“I've come to collect a suitcase,” you tell the baker. “I think it's been here longer than I have.” He checks your passport and hands you a bag that has turned white on one side. You leave two thin white lines all the way to the door.",
+        "Upstairs at home, you find your blue shirt and the other sock. Inside the sock there's a small silver bell. It used to hang above the door of your mum's shop in Izmir. She closed the shop last month, after fifteen years of selling school bags.",
+        "You give the bell a shake. For a second you're twelve again, doing your homework behind the counter. You can almost smell the new pencil cases.",
+        "There's a note in the sock. “For your new door. Now I'll know when you get home.” You know exactly what she'll want to hear when you call."
+      ],
+      "choices": [
+        { "text": "I'll ring the bell for Mum.", "to": "home-call", "set": ["case", "called-mum"] },
+        { "text": "I'll save it for my first day of class.", "to": "first-class", "set": ["case", "school-bell"] }
+      ]
+    },
+    "home-call": {
+      "paragraphs": [
+        "Mum answers in the middle of dinner. You hold the bell close to your phone and shake it twice. Without thinking, she says, “Come in, we're open!”",
+        "You both laugh. Then neither of you says anything for a little while. You look out at the wet roofs of Manchester. Behind Mum you can see the corner of the kitchen table where you usually sit.",
+        "“Tell me something ordinary,” you say. “What did you do today?” She tells you about a loose handle on the kitchen door. You tell her how much a loaf of bread costs here. Somehow that helps more than all the nice things people said at the airport.",
+        "Before you finish the call, she asks about your first lesson tomorrow. You try saying your introduction in English. Halfway through, she stops you. “Slow down, love. You've got a whole year.”"
+      ],
+      "choices": [
+        { "text": "I'll write down a few words for tomorrow.", "to": "first-class" },
+        { "text": "I'll take the bell to class.", "to": "first-class", "set": "school-bell" }
+      ]
+    },
+    "first-class": {
+      "paragraphs": [
+        "On Wednesday morning your English teacher asks everyone to introduce the person next to them. Your partner is Ama, a student from Ghana. She likes swimming, hates getting her hair wet and has six different swimming caps. “So far,” she adds.",
+        "You stand up to introduce her. Halfway through, you forget the word for the thing she wears on her head. You pull an imaginary cap over your ears. Everyone understands, including the teacher. “Not bad at all!” he says.",
+        "“Sorry,” you say. “Can I try again?” He looks surprised. “Why? That was good. I especially liked the ears.” Ama writes the words “not bad” in her book and draws a big smiling face beside them.",
+        "Your class is going to the pool café for lunch. You have a few minutes before you leave. Ama wants someone to practise English with after school. The teacher is collecting ideas for a short talk about home."
+      ],
+      "choices": [
+        { "text": "Ama, can we swap numbers?", "to": "lunch", "set": "ama" },
+        { "text": "I'll tell the class about my bell.", "to": "show-and-tell", "requires": "school-bell", "set": "shop-game" },
+        { "text": "Can someone help me find a cheap shirt?", "to": "shirt", "requires": "saturday", "set": "apple" },
+        { "text": "I'll go straight to lunch.", "to": "lunch" }
+      ]
+    },
+    "show-and-tell": {
+      "paragraphs": [
+        "You stand at the front with one hand behind your back. “Imagine you're in Izmir,” you say. “It's the last day of the summer holidays. You need a school bag.” You ring the bell.",
+        "Suddenly everyone wants to buy something. The teacher needs a pencil. Ama wants a bag big enough for six swimming caps. You give her a price and she asks if she can pay in six months.",
+        "For three whole minutes you forget that you're speaking English. Then the real school bell rings and nobody moves. You have to ring yours to get them out of the room.",
+        "“We could do that again before your interview,” Ama says on the stairs. “I can be a difficult customer. My brothers say I'm very good at it.” She holds out her phone. The others are already on their way to the café."
+      ],
+      "choices": [
+        { "text": "Great. Let me give you my number.", "to": "lunch", "set": "ama" },
+        { "text": "Thanks. I think I'll practise on my own.", "to": "lunch" }
+      ]
+    },
+    "shirt": {
+      "paragraphs": [
+        "Someone at the back knows a second-hand shop two doors from the school. You have fifteen minutes. Ama comes with you because she needs a warm coat and, she admits, because she loves giving advice.",
+        "“Have you got this in a smaller size?” you ask the woman at the desk. She finds a white shirt with a tiny green apple on the pocket. You try it on. It's a perfect fit.",
+        "Ama walks out with a purple coat. She puts her hands in the pockets and finds a shopping list. “Milk, eggs, a birthday card. Oh, I hope they remembered the card.”",
+        "The class is just leaving for lunch. Ama asks if you want to meet tomorrow to practise for Friday. You have enough money left for a sandwich and exactly half a cup of tea."
+      ],
+      "choices": [
+        { "text": "Let's swap numbers and meet tomorrow.", "to": "lunch", "set": "ama" },
+        { "text": "I'll practise at home. Thanks for helping me.", "to": "lunch" }
+      ]
+    },
+    "lunch": {
+      "paragraphs": [
+        "You walk to the old pool along the canal. A long glass roof covers the building. Inside, people eat lunch where the water used to be. A small stage stands at the deep end. A sign says there's a play here on Saturday.",
+        "“I used to swim here,” says your teacher. “Now I can eat chips in the pool. My mother would be so cross.”",
+        "He pays for two sandwiches, one for himself and one for the school secretary. He has to leave early, so you offer to bring them back. The woman at the counter asks for your name. “But he paid,” you say. “Yes, his name goes on the receipt. On the bag we write the name of the person who picks up the food.”",
+        "A few minutes later you hear your own name above the noise. You carry lunch back to school, feeling quite important. The next afternoon is free. You have two hours to prepare for the interview."
+      ],
+      "choices": [
+        { "text": "I'll call Ama and practise with her.", "to": "rehearsal", "requires": "ama", "set": "prepared" },
+        { "text": "I'll find out more about the café.", "to": "poster" },
+        { "text": "I'll practise with my phone.", "to": "recording", "unless": ["ama", "case"], "set": "prepared" },
+        { "text": "I'll use the bell to remember a customer.", "to": "pencil-case", "requires": "case", "set": "prepared" }
+      ]
+    },
+    "rehearsal": {
+      "paragraphs": [
+        "On Thursday you ring Ama. “Is now a good time?” you ask. “Perfect,” she says. “I've just bought a sandwich from you and there's a button in it.”",
+        "You look at the phone. “A button?” “Yes. A large yellow one. It doesn't go with my coat.” You offer to change the sandwich and tell the kitchen. “Good. Now tell me about a time you helped a real customer.”",
+        "You remember a boy who often visited your mum's shop in Izmir. He always asked to see the same red school bag. One day you finally asked him why. His big sister had one just like it, and he wanted people to know they were family.",
+        "“I found a small red one for him,” you finish. “You should have seen them walking away together.” Ama goes quiet. “That's the bit you want to tell Leo,” she says. “I've got a little brother too.”"
+      ],
+      "choices": [
+        { "text": "I'll leave early and catch the bus.", "to": "friday" },
+        { "text": "I'll ask Joe about Friday's stops when I see him.", "to": "joe-again", "requires": "joe" },
+        { "text": "I'll pack my shirt in case it rains.", "to": "dry-shirt", "unless": "apple" },
+        { "text": "I'll keep my apple shirt dry in a bag.", "to": "dry-shirt", "requires": "apple" }
+      ]
+    },
+    "pencil-case": {
+      "paragraphs": [
+        "You put the bell on the desk and close your eyes. You remember a girl in your mum's shop in Izmir. She's eight years old and she has exactly enough money for a pencil case.",
+        "You remember showing her every colour in the shop. She tried all the little pockets. She opened and closed each case near her ear. Finally you asked her what she was listening for.",
+        "“My brother sleeps in my room,” she told you. “I do my homework in the morning. If I wake him up, he wants to help.” Her brother was two. You found her a soft pencil case that closed with a piece of string.",
+        "You tell the story aloud in English. The first time it takes five minutes. The second time it takes one. You decide to keep the part about her little brother. It explains why a quiet pencil case was worth a whole morning of work."
+      ],
+      "choices": [
+        { "text": "I'll put my interview shirt in a bag.", "to": "dry-shirt" },
+        { "text": "I'll leave early and take the bus.", "to": "friday" },
+        { "text": "I'll ask Joe about the stops on Friday.", "to": "joe-again", "requires": "joe" }
+      ]
+    },
+    "recording": {
+      "paragraphs": [
+        "You open the camera on your phone. “Tell me about a time you helped someone,” you say in your best manager's voice. Then you change seats and try to look like someone who often helps people.",
+        "Your first answer begins with “I am a very helpful person.” You watch the film. You get bored before you even finish saying “helpful”.",
+        "On the next try you talk about a day in your mum's school bag shop in Izmir. A man wanted a school bag for his daughter. He kept looking inside the bags. When you asked what he needed, he took a long plastic ruler out of his coat. You found a bag it would fit in.",
+        "You play the recording for Mum. “I remember him,” she says. “He came back with a violin the next year. I'm glad you were at school that day.”"
+      ],
+      "choices": [
+        { "text": "I'll leave early and take the bus.", "to": "friday" },
+        { "text": "I'll ask Joe where the bus stops.", "to": "joe-again", "requires": "joe" },
+        { "text": "I'll pack my shirt in case it rains.", "to": "dry-shirt", "unless": "apple" },
+        { "text": "I'll keep my apple shirt dry in a bag.", "to": "dry-shirt", "requires": "apple" }
+      ]
+    },
+    "poster": {
+      "paragraphs": [
+        "On Thursday you visit the café website. You find a photo of Leo standing on a ladder. He's changing the menu above the counter. Behind him someone has written “No running by the pool” on the wall. Under it a waiter has added “Even when we're busy.”",
+        "You learn that the café serves breakfast all day. You also find a notice about Saturday's play. A local theatre group needs someone to make the sound of rain. No experience necessary. You look out of your window. The weather seems quite happy to do the job for free.",
+        "You spend the rest of the afternoon learning the menu. By six you can name all seven kinds of toast. You haven't thought about what Leo might ask you about yourself.",
+        "Before you go to bed, you check the bus times. The same bus you took on Monday stops at both ends of the old pool."
+      ],
+      "choices": [
+        { "text": "I'll leave early and take the bus.", "to": "friday" },
+        { "text": "I'll ask Joe about the stops.", "to": "joe-again", "requires": "joe" },
+        { "text": "I'll pack my shirt in case it rains.", "to": "dry-shirt", "unless": "apple" },
+        { "text": "I'll keep my apple shirt dry in a bag.", "to": "dry-shirt", "requires": "apple" }
+      ]
+    },
+    "friday": {
+      "paragraphs": [
+        "At two on Friday the sun is shining. At two minutes past two, just as you reach the bus stop, the sky empties a whole swimming pool over your head.",
+        "Your bus arrives. The driver's name is Joe. “Lovely afternoon,” he says, looking at the water coming off your nose. “Very good for the gardens,” you reply. You have been waiting three days to use that sentence.",
+        "You sit upstairs, right at the front. Through the rain you can see a line of bright umbrellas along the canal. The bus slows down beside the old pool. Two people in the queue are carrying a long green tail between them.",
+        "You check the time on your phone. It's half past two. Above the nearest entrance a big clock says twenty past two. The bus also stops at the far end of the building. You try to remember Leo's message from Monday. Someone downstairs has already pressed the bell."
+      ],
+      "choices": [
+        { "text": "I'll get off here and join the queue.", "to": "queue" },
+        { "text": "I'll stay on until the other entrance.", "to": "early" },
+        { "text": "I'll ask the people with the tail about the play.", "to": "stage", "unless": "shop-game" },
+        { "text": "I'll offer to play a part, like I did in class.", "to": "stage", "requires": "shop-game" }
+      ]
+    },
+    "joe-again": {
+      "paragraphs": [
+        "On Friday afternoon you get on the bus just before the rain starts. “How did you get on with the room?” asks Joe. He remembers you. You tell him you've got a key now. “And today I've got to find the right entrance to the pool. Can you tell me where the stops are?”",
+        "“One at each end. They've moved the second stop round the corner. Don't worry when we turn away from the pool.” He gives you a paper towel. You look up. There's a small hole in the roof just above your head.",
+        "You move seats. At the first entrance, a queue stretches all the way to the canal. The clock over the door says twenty past two. Your phone says half past two.",
+        "Through the open doors you hear someone asking for help with a long green tail. Joe looks in his mirror. “Are you getting off here?”"
+      ],
+      "choices": [
+        { "text": "No thanks, Joe. I'll go round the corner.", "to": "early" },
+        { "text": "Yes, please. I'll wait in the queue.", "to": "queue" },
+        { "text": "I'll get off and help with that tail.", "to": "stage" }
+      ]
+    },
+    "dry-shirt": {
+      "paragraphs": [
+        "On Friday you put your interview shirt in a clean plastic bag. You fold it carefully, just as Mum taught you. Then you put it inside another bag. From the kitchen Mrs Patel calls, “It's only a little shower!”",
+        "By the time you get on the bus, your shoes are making a noise like two people eating soup. You recognise Joe in the driver's seat. “A bit wet out there?” he asks. You show him your two bags. “Somewhere in here there's a very dry shirt.”",
+        "You check your phone as the bus reaches the old pool. It's half past two. The clock above the first entrance says twenty past two. You remember that Leo mentioned a clock in his message.",
+        "People are waiting in the rain outside this entrance. One of them is trying to keep a long green tail dry with a newspaper. There's a second stop at the other end of the building."
+      ],
+      "choices": [
+        { "text": "I'll change into my dry shirt at the other end.", "to": "early" },
+        { "text": "I'll join the queue at this entrance.", "to": "queue" },
+        { "text": "I'll offer them a bag for that tail.", "to": "stage" }
+      ]
+    },
+    "queue": {
+      "paragraphs": [
+        "“Are you here for the fish?” asks a woman with a long green tail over one arm. “I'm here for the café,” you say. “Oh, good. I'll have a tea with milk, please.”",
+        "It takes a few minutes to explain that you don't work here yet. By then you're inside. The clock on this side is ten minutes slow. You've joined a queue for tickets to Saturday's play, and there's a locked glass door between you and the café.",
+        "The woman points outside. “You'll have to go round by the canal. The short way is closed because of the rain.” There are twelve minutes left. The walk will take twenty.",
+        "A sign on the glass door says “Please wait here for a member of staff.” You can see a man in an apron on the other side, but he's carrying six plates and looking straight ahead."
+      ],
+      "choices": [
+        { "text": "I'll ring Leo and do the interview by phone.", "to": "order" },
+        { "text": "I'll wait here as the sign says.", "to": "waiting" },
+        { "text": "I'll text Ama for help.", "to": "shortcut", "requires": "ama", "set": "bridge" }
+      ]
+    },
+    "early": {
+      "paragraphs": [
+        "The bus turns away from the pool. For a few seconds you can see nothing but wet bricks. Then you spot a clock above a pair of yellow doors. It says twenty to three. Your phone still says half past two. You've found the fast clock.",
+        "You have time to dry off before the interview. At three you walk into the café. The place is full. A little girl is counting the cups on a tray, and the waiter is counting with her.",
+        "“You must be here for the interview. I'm Leo.” He pulls out a chair for you. “We need someone for Saturday mornings. Some weeks we need extra help on weekday mornings too.” You have English classes every weekday morning. Saturday is free.",
+        "“Before we talk about hours, tell me about a time you helped a customer. What did they need? How did you find out?” He puts down his pen and gives you time to think."
+      ],
+      "choices": [
+        { "text": "Can I tell you about a customer in Izmir?", "to": "example", "requires": "prepared", "set": "example", "unless": "called-mum" },
+        { "text": "Could we act out a situation together?", "to": "order" },
+        { "text": "I'm free every morning if you need me.", "to": "every-morning" },
+        { "text": "I'll slow down like Mum said and tell my story.", "to": "example", "requires": ["prepared", "called-mum"], "set": "example" }
+      ]
+    },
+    "shortcut": {
+      "paragraphs": [
+        "You send Ama a photo of the glass door. Her reply arrives in seconds. “Turn round. Do you see a lift?” You do. You also see your own wet face in the mirror beside it. You send her a picture of that too.",
+        "“Lovely. Now go up one floor. We went that way to the toilets on Wednesday. There's a bridge over the stage.”",
+        "You find the bridge. Halfway across, you look down into the old pool. For the first time you can see the blue lines along the bottom, between the café tables. You follow one with your finger until you find the counter.",
+        "At three you shake hands with Leo. “Sorry about the wet hand,” you say. “I've just crossed the pool.” He offers you a seat. “Can you work on Saturday mornings? We sometimes need help on weekday mornings too.” You have class every weekday morning."
+      ],
+      "choices": [
+        { "text": "Saturdays are fine. Can I show you how I take orders?", "to": "order" },
+        { "text": "I can work any morning you like.", "to": "every-morning" }
+      ]
+    },
+    "stage": {
+      "paragraphs": [
+        "The tail belongs to a fish in Saturday's play. It takes three of you to get it through a side door. On the other side you find the rest of the fish, sitting on a chair and eating a banana.",
+        "The man takes off the fish head. “Thanks,” he says. “I'm Leo. I run the café. Could you hold this while I get out?” By three you're sitting together at a table beside the stage for the most unusual interview of your life.",
+        "“What would you do if a child was afraid of that fish?” he asks. You think for a moment. “I'd let the child feed it a banana.” Leo laughs so hard that he drops the head in his lap.",
+        "The café team puts on a play every year. They still need someone to make the sound of rain tomorrow. Leo offers you the part. “Or we could finish the interview now, if you'd prefer. I'd like to see how you take an order.” The fish needs to be back on stage in five minutes."
+      ],
+      "choices": [
+        { "text": "I'd like to make it rain.", "to": "rain" },
+        { "text": "Let's finish the interview first.", "to": "order" }
+      ]
+    },
+    "example": {
+      "paragraphs": [
+        "You think back to the answer you practised on Thursday. You tell Leo about the shop in Izmir. Usually, when you're nervous, all your words come out in one long line. Today you stop after the first sentence and take a breath.",
+        "You describe what the customer did when they came into the shop. “I can picture it,” Leo says. You tell him what you asked, and how you found something that was just right for them.",
+        "“My first week here, a man asked me for tea for six,” Leo says. “I thought he said tea at six. I told him we closed at five.”",
+        "He turns over a menu. “Shall we try taking an order? We've got time, unless you'd like to talk about those extra mornings first.” You remember your class timetable."
+      ],
+      "choices": [
+        { "text": "Let's try an order. I'll work Saturdays.", "to": "order" },
+        { "text": "I'll offer to work every morning.", "to": "every-morning" }
+      ]
+    },
+    "order": {
+      "paragraphs": [
+        "“Let's start,” says Leo. “We can do this just by talking. Imagine I'm a customer on the phone. You've got a pen and a paper bag. Ready?”",
+        "You pick up an imaginary pen. “Good morning. How can I help?” There's a terrible noise as someone drops a tray of spoons at the café. “Could you hold on a moment, please?” you ask. Leo waits until the last spoon has stopped moving.",
+        "“Hello, this is May from the flower shop. I'd like two cheese sandwiches to take away. I'll pay by card now. My brother Ben will come in for them at twelve. They're for my dad. It's his birthday.”",
+        "You repeat the order slowly. Leo says you've got it exactly right. “Now, when those two sandwiches are ready, someone will call out the name on the bag. What will you write on it?” You think of the lunch you collected on Wednesday."
+      ],
+      "choices": [
+        { "text": "I'll write May, from the flower shop.", "to": "wrong-name", "set": "may" },
+        { "text": "I'll put Ben's name on the bag.", "to": "tea", "set": "collector" },
+        { "text": "I'll write Happy Birthday, Dad!", "to": "wrong-name", "set": "birthday" }
+      ]
+    },
+    "tea": {
+      "paragraphs": [
+        "“Ben!” you call. Leo tries it too, and a man at the café answers, “Yes?” You hear Leo explain that he's sorry, he's just borrowing the name for a minute.",
+        "“Right,” says Leo. “Ben gets the bag. His sister gets the receipt. And his dad gets two rather nice sandwiches.” He has one last question for you. This time you're looking after a table of four.",
+        "“You've made us a pot of tea. We've each had a cup, and there's still a little in the pot. You ask me how the tea is.” Leo pauses, then puts on a different voice, soft and a little sleepy. “Oh, not bad at all, thanks.”",
+        "For a second you're back in your first English class, standing there with your hands over your ears. You take a breath. The customer is waiting. You have time to say one more thing before you go back to the kitchen."
+      ],
+      "choices": [
+        { "text": "Glad you like it. Shall I bring some more?", "to": "saturday-job", "requires": ["example", "collector"] },
+        { "text": "Would you like a little more, then?", "to": "trial", "unless": "example" },
+        { "text": "I'm sorry. I'll replace it straight away.", "to": "club" },
+        { "text": "I'm glad. Would you like another pot?", "to": "trial", "requires": "example", "unless": "collector" }
+      ]
+    },
+    "wrong-name": {
+      "paragraphs": [
+        "“Let's see what happens,” says Leo. He calls out the words you've chosen. “A woman just looked up from her newspaper,” he tells you. “Two children are clapping. But the man who's waiting for the sandwiches is still looking at his phone.”",
+        "“That man is my brother,” says Leo. “His name really is Ben. I borrowed him for this question. If you want him to collect the sandwiches, what does he need to hear?”",
+        "Now you remember carrying those sandwiches back to school. The name on the bag is for the person who comes to collect it. You explain your mistake. Leo tells you that on his first day he wrote “Cheese” on every bag.",
+        "You can try again. There's also a team making sounds for tomorrow's play at the pool. Leo says they need someone to help them make it rain, if you've had enough of sandwiches."
+      ],
+      "choices": [
+        { "text": "I'll cross out May and call Ben.", "to": "tea", "requires": "may" },
+        { "text": "I'll keep the birthday message and add Ben.", "to": "tea", "requires": "birthday" },
+        { "text": "I'd love to help with the rain.", "to": "rain", "unless": "bridge" },
+        { "text": "I saw the stage from the bridge. I'd love to help.", "to": "rain", "requires": "bridge" }
+      ]
+    },
+    "saturday-job": {
+      "paragraphs": [
+        "“Yes, please,” says Leo in his sleepy voice. Then he changes back to his own. “Can you start next Saturday? It's a paid job, eight until one. I'll send you the details tonight.”",
+        "You ask him to repeat the hours. You know perfectly well what he said. You just want to hear him offer you the job again.",
+        "On Saturday you read the offer at the kitchen table and write back to accept it. On Sunday you take Mrs Patel to the café. When you introduce her to Leo, she gives him the short version of how you met. It takes eleven minutes.",
+        "Mum rings from Izmir as you're leaving. “What's that noise?” she asks. You turn towards the counter. Someone is calling your name. You've ordered two slices of cake to take home. “That's me, Mum,” you say. “They know my name here.”"
+      ],
+      "ending": {
+        "kind": "best",
+        "titleTr": "Adını biliyorlar",
+        "noteTr": "Saatin kaç dakika ileri olduğunu hatırladın, kendi deneyimini anlattın ve müşterileri dikkatle dinledin. Başka seçimlerle bu haftanın bambaşka sonları da var."
+      }
+    },
+    "trial": {
+      "paragraphs": [
+        "“A little more would be lovely,” says Leo. “You've got a nice way of talking to people. I'd like to see how you get on when there are three orders at once. Would you like to try a paid shift next Saturday?”",
+        "You ask how long the shift is and how much it pays. He gives you the details and promises to decide about the regular job after that morning. “Bring comfortable shoes,” he adds. “You'll walk further than you think.”",
+        "On Saturday you borrow a tray from Mrs Patel. On Sunday you practise carrying three cups of water from the kitchen to the front door. On your fourth trip, someone knocks. It's the neighbour, looking for a parcel.",
+        "“Sorry,” you say, trying to open the door with your elbow. “Could you take one of these?” He takes a cup, drinks the water and thanks you. Your first customer seems happy enough."
+      ],
+      "ending": {
+        "kind": "good",
+        "titleTr": "İlk müşteri kapıda",
+        "noteTr": "Müşterinin çaydan memnun olduğunu anlayınca Leo seni ücretli bir deneme vardiyasına çağırdı. Görüşmenin bir yerinde vereceğin farklı bir cevapla işi hemen alabilirsin."
+      }
+    },
+    "club": {
+      "paragraphs": [
+        "“Oh, please don't take my tea away!” says Leo. “I was enjoying it.” He sounds so sad that you both start laughing. Of course. Your teacher liked your introduction too.",
+        "The café needs someone who can work alone on a busy morning. Leo thinks you need a little more practice. That hurts, even though he says it kindly. Then he asks if you'd like to join the free English club at the pool. “We read plays together. You'd be very good at it.”",
+        "You spend Saturday thinking about it. On Sunday you go. Your first part is a woman who has waited forty years for a train. You have just one line. “Is that it?”",
+        "You try it six different ways. On the last try, a man in the front row laughs so hard that his glasses fall off. After the meeting he asks if you're coming back next week. “I think I am,” you say."
+      ],
+      "ending": {
+        "kind": "good",
+        "titleTr": "Tek cümlelik rol",
+        "noteTr": "Leo’nun çayı beğendiğini fark etmeyince işi kaçırdın ama bir İngilizce kulübüne katıldın. İlk derste duyduğun bir söz, görüşmenin sonunu değiştirebilir."
+      }
+    },
+    "waiting": {
+      "paragraphs": [
+        "You wait by the sign. At three you give the man with the plates a friendly wave. He waves back. At ten past three you try pointing at the door. He gives you a big smile and points at it too.",
+        "At twenty past three he finally comes over. “Are you waiting for your tickets?” he asks. When you mention the interview, he takes you straight to Leo. There are only two minutes left before the next person arrives.",
+        "“What would you do if you needed help during a busy morning?” Leo asks. You look at the glass door. “I'd ask for it a lot sooner than I did today.” He smiles, but there's no time for the rest of the interview.",
+        "On Saturday you get a polite email. You haven't got the job. On Sunday Mrs Patel helps you practise asking for help across a noisy room. She's very good at being the noisy room."
+      ],
+      "ending": {
+        "kind": "bad",
+        "titleTr": "Camın öteki tarafı",
+        "noteTr": "Gişedeki yazıya uyup bekleyince görüşmeye pek zaman kalmadı. Bir dahaki sefere kapının önünde kime ulaşabileceğini düşün."
+      }
+    },
+    "every-morning": {
+      "paragraphs": [
+        "“Every morning? That's a great help,” Leo says. He opens his diary. “Can you come in on Monday at nine? I'll show you round the kitchen before we open.”",
+        "Monday at nine. You'll be in class, right by the window, next to Ama. For a moment you imagine taking your English teacher to work with you. He could teach the whole class from behind the coffee machine.",
+        "“I'm sorry,” you say. “I've made a mistake. I've got classes in the mornings. I really want this job, and I said yes too quickly.” Leo thanks you for telling him. He needs time to look at the other applications.",
+        "On Saturday he rings. Someone else has got the job. On Sunday a friend from home asks if you're free on Monday morning for a video call. “Let me check,” you say, and open your diary. It feels good to give the right answer the first time."
+      ],
+      "ending": {
+        "kind": "bad",
+        "titleTr": "Pazartesi saat dokuz",
+        "noteTr": "Ders saatlerini hesaba katmadan söz verince Leo’yla bir çalışma planı yapamadın. Acaba en baştan hangi saatlerde çalışabileceğini söylesen ne olurdu?"
+      }
+    },
+    "rain": {
+      "paragraphs": [
+        "On Saturday afternoon you're behind a blue curtain at the old pool. A woman gives you a tray of dry peas. “Move it slowly for light rain,” she says. “For heavy rain, give it a good shake. Wait until the fish says he misses the sea.”",
+        "The fish comes on. You recognise Leo by his shoes. “I miss the sea,” he says. You move the tray. A lovely soft rain begins to fall. Then someone opens the door behind you.",
+        "A hundred peas roll across the floor. One by one they drop down the old metal steps into the pool. The sound goes on for a very long time. “Goodness,” says the fish at last. “I think it's raining upstairs too.”",
+        "On Sunday Mum calls from Izmir. “Did you get the job?” You tell her you're still waiting to hear about the café. “But yesterday I made it rain in Manchester.” She thinks about this. “Do they really need help with that?”"
+      ],
+      "ending": {
+        "kind": "strange",
+        "titleTr": "Manchester’a yağmur yağdırdın",
+        "noteTr": "Yağmur sesini üstlenince kendini sahne arkasında bir tepsi bezelyeyle buldun. Kafedeki işe ne olduğunu merak ediyorsan görüşmede başka bir yol deneyebilirsin."
+      }
+    }
+  },
+  "glossary": {
+    "afraid": "korkarım, ne yazık ki (I’m afraid)",
+    "ama": "Ama, Ganalı sınıf arkadaşın",
+    "assistant": "mağaza görevlisi",
+    "ben": "Ben, May’in erkek kardeşi",
+    "ben's": "Ben’in",
+    "cap": "yüzücü bonesi",
+    "caps": "yüzücü boneleri",
+    "case": "kalem kutusu (pencil case), olur da … diye (in case)",
+    "cases": "kalem kutuları (pencil cases)",
+    "chips": "patates kızartması (Britanya İngilizcesi)",
+    "click": "tık sesi",
+    "club": "kulüp",
+    "collect": "gidip teslim almak",
+    "collected": "teslim aldığın",
+    "cross": "kızgın, üzerini çizmek (cross out)",
+    "data": "mobil internet, internet kotası",
+    "fast": "ileri (saat için), hızlı",
+    "free": "müsait, boş, ücretsiz",
+    "ghana": "Gana",
+    "interview": "iş görüşmesi",
+    "izmir": "İzmir",
+    "joe": "Joe, otobüs şoförü",
+    "leo": "Leo, kafenin müdürü",
+    "leo's": "Leo’nun",
+    "line": "satır, sıra, replik",
+    "manchester": "Manchester, İngiltere’de bir şehir",
+    "may": "May, telefonda sipariş veren müşteri",
+    "measure": "şerit metre (tape measure)",
+    "paid": "ücretli, ödedi",
+    "park": "Park (cadde ve sokak adı)",
+    "partner": "sınıfta eşleştiğin kişi",
+    "patel": "Patel, ev sahibinin soyadı",
+    "pick": "teslim almak (pick up), eline almak",
+    "picks": "teslim alır (picks up)",
+    "plan": "telefon tarifesi",
+    "plans": "telefon tarifeleri",
+    "pot": "demlik",
+    "ruler": "cetvel",
+    "runs": "çalışır, işletir, ileri gider (runs fast)",
+    "save": "sonraya saklamak",
+    "saying": "söylemek, söylerken",
+    "scotland": "İskoçya",
+    "shift": "vardiya",
+    "shout": "seslenme, haber verme (give someone a shout)",
+    "sim": "SIM (telefon hattı için kullanılan kart)",
+    "slow": "geri (saat için), yavaşlamak (slow down)",
+    "slows": "yavaşlar (slows down)",
+    "sooner": "daha erken",
+    "sort": "çözmek, halletmek (sort out)",
+    "tape": "şerit metre (tape measure)",
+    "text": "mesaj atmak",
+    "timetable": "ders programı",
+    "tin": "teneke kutu",
+    "toast": "kızarmış ekmek",
+    "turkey": "Türkiye"
+  },
+  "phrases": [
+    { "en": "Could you tell me where to get off, Joe?", "tr": "Joe, nerede inmem gerektiğini söyler misin?" },
+    { "en": "Does the rent include the bills?", "tr": "Faturalar kiraya dâhil mi?" },
+    { "en": "I'm afraid there's been a mistake", "tr": "Sanırım bir yanlışlık oldu." },
+    { "en": "Ama, can we swap numbers?", "tr": "Ama, birbirimize telefon numaralarımızı verelim mi?" },
+    { "en": "Is now a good time?", "tr": "Şu an müsait misin?" },
+    { "en": "Not bad at all!", "tr": "Hiç de fena değil!" },
+    { "en": "Could you hold on a moment, please?", "tr": "Bir dakika hatta kalabilir misiniz, lütfen?" },
+    { "en": "to take away", "tr": "paket olsun (yemek siparişinde)" },
+    { "en": "Let me check", "tr": "Bir bakayım" },
+    { "en": "runs ten minutes fast", "tr": "on dakika ileri gidiyor (saat için)" }
+  ]
+}
