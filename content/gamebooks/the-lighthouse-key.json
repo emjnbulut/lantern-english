@@ -137,7 +137,7 @@
         "Mira comes up the path with a shopping bag. A warm light comes through the sides. “A lamp for the lighthouse,” she says. “It's a bit small, I know.”",
         "You tell her about the glass. Mira takes her lamp out of the bag. Together you take the safe stairs at the back. Halfway up, Mira stops at a door. There's a broom behind it. Beside the broom there's a dustpan for the bits of glass.",
         "“We must tell people about that glass,” you say. Mira takes a piece of paper from her bag. On the back of tomorrow's menu you write, “Broken glass. Please use the back stairs.”",
-        "Mira can take the sign down now. Or you can help her clean the front steps first. The big clock above the door says twenty to eight."
+        "Mira can put the sign on the front door now. Or you can help her clean the front steps first. The big clock above the door says twenty to eight."
       ],
       "choices": [
         { "text": "Ask Mira to put up the sign.", "to": "handles" },
