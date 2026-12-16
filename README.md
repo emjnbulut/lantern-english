@@ -8,6 +8,8 @@ Herhangi bir kelimenin üzerine gelince (telefonda dokununca) Türkçe anlamı �
 **Çalıştırmak için:** `index.html` dosyasını tarayıcıda açman yeterli. Sunucu ya da kurulum gerekmez.
 
 ## Özellikler
+- **Sen Seç (yeni):** etkileşimli hikâyeler. Her sahnenin sonunda İngilizce seçenekler; dokunarak ya da **sesli söyleyerek** seç. Birden çok son var; bulduğun her son, three.js ile çizilen gece denizinde bir fener yakar.
+- **Konuşma pratiği (yeni):** okuma ekranında cümleyi sesli oku, doğru söylediğin kelimeler yeşil, tekrar etmen gerekenler kırmızı olsun.
 - **İçerik:** 38 hikâye, 16 makale ve 31 video.
 - **Hikâyeler:** A1–C2 için ayrı koleksiyon; tür (komedi, gizem, korku, macera, romantik, bilim kurgu, fabl, dram) ve uzunluk filtreleri, arama, sıralama.
 - **Kitaplığım:** kartlardaki Kaydet düğmesi veya her okuma ekranındaki "Kitaplığıma ekle" kutucuğuyla manuel kayıt. Bir metni açmak kitaplığına eklemez; kayıt sayısı sınırı yoktur. Sekmeye girince tüm kayıtlar açılır; arama, içerik türü filtresi ve sıralama kullanılabilir. Okuma ilerlemesi korunur; kayıtlar bu tarayıcıda saklanır.

@@ -2437,7 +2437,7 @@
             const ek = g.nodes[k].ending, got = st.endings[k];
             return `<li class="${got ? "found kind-" + ek.kind : ""}${k === node ? " here" : ""}"><span class="pip${got ? " found kind-" + ek.kind : ""}"></span>${got ? `<span>${esc(ek.titleTr)}</span><small>${ENDING_KIND[ek.kind]}</small>` : "<span>??? · henüz bulunmadı</span>"}</li>`;
           }).join("")}</ul>
-          <div class="gb-ending-actions"><button class="btn primary" type="button" data-gb="restart">${ICON.restart} Baştan oyna</button><button class="btn" type="button" data-gb="undo">${ICON.undo} Son kararımı değiştir</button><a class="btn ghost" href="#play">Diğer hikâyeler</a></div>
+          <div class="gb-ending-actions"><button class="btn primary" type="button" data-gb="restart">${ICON.restart} Baştan oyna</button><button class="btn" type="button" data-gb="undo">${ICON.undo} Son kararımı değiştir</button><a class="btn ghost" href="#play">${ICON.lantern} Fenerlere bak</a></div>
         </div>`;
         if (fresh) toast(gbFound(g).length === all.length ? "Tüm sonları buldun! Bütün fenerler yandı." : "Yeni bir son buldun · bir fener yandı");
         visible = [];
@@ -2647,7 +2647,7 @@
       <h2>Kısayollar</h2>
       <p><kbd>Esc</kbd> ipucu kutusunu kapatır. Kartlarda <kbd>Boşluk</kbd> kartı çevirir, <kbd>1</kbd> tekrar, <kbd>2</kbd> biliyorum.</p>
       <h2>Kaynaklar ve telif</h2>
-      <p>Klasik metinler ABD'de kamu malıdır ve <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>'den kısaltılmadan alınmıştır. “Lantern Original” imzalı hikâyeler ve tüm makaleler Lantern English için özgün olarak yazılmıştır. Sözlük maddeleri Lantern English için hazırlanmıştır.</p>
+      <p>Klasik metinler ABD'de kamu malıdır ve <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>'den kısaltılmadan alınmıştır. “Lantern Original” imzalı hikâyeler ve tüm makaleler Lantern English için özgün olarak yazılmıştır. Sözlük maddeleri Lantern English için hazırlanmıştır. Sen Seç sayfasındaki 3D gece sahnesi <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT lisansı) ile çizilir.</p>
       ${pd.length ? `<ul>${pd.map((s) => `<li>${esc(s.author)}, <em>${esc(s.title)}</em>${s.year ? " (" + s.year + ")" : ""} · <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.name)}</a></li>`).join("")}</ul>` : ""}
       <h2>Uygulama gibi kullan</h2>
       <p>Lantern English telefonda uygulama gibi çalışır, mağazadan indirmen gerekmez.</p>

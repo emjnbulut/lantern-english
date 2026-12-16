@@ -1,5 +1,13 @@
 # AGENTS.md — handoff guide for AI assistants
 
+## Sen Seç + Konuşma pratiği (2026-12-16, Claude + Astra)
+Owner gave free rein ("tamamen size bırakıyorum, beni şaşırtın") and allowed three.js. Branch `feat/lantern-2`.
+- **Sen Seç** (`#play`, `#g.<id>`): branching interactive stories ("gamebooks") in `content/gamebooks/*.json` (schema in CONTENT_SPEC.md), bundled to `data/gamebooks.js`. Check with `node tools/gamebook-check.mjs <id>` (graph: reachability, dead ends, loops, endings, path lengths, dictionary gaps). Reader state in `lantern.play` = `{id: {picks: [choice indexes], endings: {nodeId: time}}}`; picks are replayed from `start` and cut where content changed. Choices: tap Seç (touch) / click row (hover devices) / keys 1-4 / **Sesle seç** (say the choice in English).
+- **Konuşma pratiği** (`assets/js/coach.js`, plain script → `window.LanternCoach`): Web Speech recognition + LCS word alignment (numbers, names, UK/US spelling tolerant). Reader and gamebook toolbars get a "Konuşma pratiği" button that opens a bottom panel; tooltip gets "Bu cümleyi söyle". Daily count in `lantern.coach`. Hidden when the browser has no recognition.
+- **3D night** (`assets/js/lantern-night.js`, ES module, loaded only on `#play` over http(s)): vendored `assets/vendor/three.module.min.js` (r170, MIT, licence next to it). One paper lantern per ending; found ones glow; the lighthouse lights up after any "best" ending. CSS fallback when WebGL/modules/file:// are unavailable. Disposed on route change (`pageCleanup`).
+- Content was written by Astra (Codex, gpt-6.3-astra) in worktrees and reviewed by Claude: The Lighthouse Key (A2), A Week in Manchester (B1), The Last Train from Ardley (B2) — see HANDOFF.md for status.
+- `content/dict/legacy-bundle-keys.json` restores 61 dictionary keys that were only in the old tracked bundle (video captions use them), so a fresh build no longer drops them.
+
 ## Visual refresh published (2026-10-27)
 The PDF-guided homepage refresh is live at https://lantern-english.github.io/. Source commit `470eb99`, public commit `a5e9711`, service-worker version `7e0c4b5310`. Only CSS, app.js and sw.js changed in the public release. Source smoke passed 634 checks; all nine visitor files match the live site after CRLF/LF normalization. See HOSTING.md. A fresh source build removes 61 legacy dictionary keys from the tracked bundle; inspect that mismatch before the next content release.
 
@@ -31,7 +39,11 @@ graded stories. Read this file, `HANDOFF.md` and `CONTENT_SPEC.md` before changi
 index.html              app shell (loads the scripts below)
 assets/css/style.css    all styles; colour/type tokens at the top of :root
 assets/js/lemmatize.js  shared lemmatizer (browser + node tools)
-assets/js/app.js        the single-page app (hash routing: #home #library #articles #my-library #words #about #s.<id>)
+assets/js/app.js        the single-page app (hash routing: #home #library #articles #videos #play #my-library #words #about #s.<id> #v.<id> #g.<id>)
+assets/js/coach.js      speaking coach (speech recognition + word alignment)
+assets/js/lantern-night.js  three.js night scene for #play (module, lazy)
+assets/vendor/          three.js r170 (MIT)
+content/gamebooks/*.json interactive stories (Sen Seç)
 content/stories/*.json  story sources        ┐ edit THESE
 content/articles/*.json article sources      │ (format: CONTENT_SPEC.md)
 content/featured.json  editorial "Önerilenler" picks per level (ids + short Turkish why)

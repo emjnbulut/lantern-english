@@ -867,3 +867,4 @@ body.coaching { padding-bottom: 230px; }
   .coach-panel { padding: 12px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
   .coach-target { font-size: 17px; }
 }
+.gb-ending-actions .btn svg { width: 16px; height: 18px; }
