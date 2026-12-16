@@ -1,4 +1,4 @@
-/* Lantern English — single-page app. Routes: #home #library #articles #videos #my-library #words #about #s.<id> #v.<id> */
+/* Lantern English — single-page app. Routes: #home #library #articles #videos #play #my-library #words #about #s.<id> #v.<id> #g.<id> */
 (function () {
   "use strict";
 
@@ -9,6 +9,9 @@
   const ARTICLES = LIB.filter((t) => t.type === "article");
   const FEATURED = window.LANTERN_FEATURED || {};
   const VIDEOS = window.LANTERN_VIDEOS || [];
+  const GAMEBOOKS = window.LANTERN_GAMEBOOKS || [];
+  const GB_BY_ID = Object.fromEntries(GAMEBOOKS.map((g) => [g.id, g]));
+  const Coach = window.LanternCoach || { ok: false };
   const VIDEO_BY_ID = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
   const BY_ID = Object.fromEntries(LIB.map((t) => [t.id, t]));
   const $main = document.getElementById("main");
@@ -38,6 +41,11 @@
   const BOX_DAYS = [0, 0, 1, 3, 7, 16]; // Leitner box -> days until next review
 
   const ICON = {
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+    restart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.2-7.4L4 10"/></svg>',
+    lantern: '<svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M9 2h6M12 2v3"/><path d="M7 7h10l2 4v13l-2 4H7l-2-4V11z"/><ellipse cx="12" cy="18" rx="2.6" ry="4.2" fill="currentColor" stroke="none"/></svg>',
     speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
     starFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
@@ -64,6 +72,9 @@
     save(k, v) { try { localStorage.setItem("lantern." + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   };
   let words = S.load("words", {});
+  let play = S.load("play", {});
+  if (!play || typeof play !== "object" || Array.isArray(play)) play = {};
+  const savePlay = () => S.save("play", play);
   let progress = S.load("progress", {});
   const cleanBookmarks = (value) => Array.isArray(value) ? value.filter((id, i) => typeof id === "string" && Object.prototype.hasOwnProperty.call(BY_ID, id) && value.indexOf(id) === i) : [];
   let bookmarks = cleanBookmarks(S.load("bookmarks", []));
@@ -278,6 +289,7 @@
       if (pin) {
         h += `<div class="tip-actions">`;
         h += `<button class="btn sm" data-act="sentence">Cümleyi çevir</button>`;
+        if (coachJump && span.closest(".coach-root")) h += `<button class="btn sm" data-act="coach">${ICON.mic} Bu cümleyi söyle</button>`;
         if (hit || ctx) h += `<button class="btn sm${saved ? "" : " primary"}" data-act="save">${saved ? ICON.starFill + " Defterde" : ICON.star + " Deftere ekle"}</button>`;
         if (phrase) h += `<button class="btn sm" data-act="savePhrase">${words[phrase.en.toLowerCase()] ? ICON.starFill + " İfade defterde" : ICON.star + " İfadeyi ekle"}</button>`;
         h += `<a class="btn sm ghost" href="https://tureng.com/tr/turkce-ingilizce/${encodeURIComponent(lemma)}" target="_blank" rel="noopener">${ICON.ext} Tureng</a></div>`;
@@ -524,6 +536,7 @@
     if (!b || !Tip.span) return;
     ev.stopPropagation();
     if (b.dataset.act === "sentence") { showSentence(Tip.span, Tip.text); return; }
+    if (b.dataset.act === "coach") { const sp = Tip.span; Tip.hide(); if (coachJump) coachJump(sp); return; }
     if (b.dataset.act === "close") { Tip.hide(); return; }
     if (b.dataset.act === "retryWord") { Tip.show(Tip.span, Tip.text, true); return; }
     if (b.dataset.act === "speakSentence") { Speech.say(Tip.sentence); return; }
@@ -596,6 +609,148 @@
     },
   };
   if (Speech.ok) { Speech.pick(); speechSynthesis.onvoiceschanged = () => Speech.pick(); }
+
+  // ---------- speaking coach (Konuşma pratiği) ----------
+  let coachJump = null, coachStop = null;
+  const COACH_ERR = {
+    "not-allowed": "Mikrofon izni gerekiyor. Tarayıcı ayarlarından bu siteye mikrofon izni ver.",
+    "service-not-allowed": "Bu tarayıcı ses tanımaya izin vermiyor. Chrome veya Edge ile dene.",
+    "no-speech": "Ses duyulmadı. Mikrofona biraz daha yakın konuş.",
+    "audio-capture": "Mikrofon bulunamadı.",
+    network: "Ses tanıma için internet bağlantısı gerekir.",
+    busy: "Mikrofon meşgul. Bir saniye sonra tekrar dene.",
+  };
+  const coachError = (code) => COACH_ERR[code] || "Ses tanıma şu an çalışmadı. Tekrar dene.";
+  const coachVerdict = (s) => s >= 0.9 ? "Harika, neredeyse kusursuz!" : s >= 0.7 ? "Çok iyi. Kırmızı kelimeleri dinleyip bir daha dene." : s >= 0.4 ? "Fena değil. Önce dinle, sonra yavaşça tekrar söyle." : "Bir kez dinle, sonra kelime kelime dene.";
+  const wordsOf = (s) => s.match(L.WORD_RE) || [];
+  function coachCount() {
+    const today = new Date().toDateString();
+    const c = S.load("coach", {});
+    const n = c && c.day === today ? (c.n || 0) + 1 : 1;
+    S.save("coach", { day: today, n, total: ((c && c.total) || 0) + 1 });
+    return n;
+  }
+  // Sentence-by-sentence speaking practice over the paragraphs of getRoot().
+  function makeCoach(panel, getRoot, button) {
+    let sentences = [], idx = 0, rec = null, isOpen = false;
+    const SPLIT = /[^.!?]+[.!?]*["”’']?\s*|[.!?]+["”’']?\s*/g;
+    const clearMarks = () => document.querySelectorAll(".coach-on, .coach-ok, .coach-miss").forEach((el) => el.classList.remove("coach-on", "coach-ok", "coach-miss"));
+    function build() {
+      sentences = [];
+      const root = getRoot();
+      if (!root) return;
+      root.querySelectorAll("p").forEach((p) => {
+        const spans = [...p.querySelectorAll(".w")];
+        let k = 0, mine = [];
+        (p.textContent.match(SPLIT) || []).forEach((part) => {
+          const n = wordsOf(part).length;
+          if (!n) return;
+          const s = { text: part.trim(), spans: spans.slice(k, k + n) };
+          k += n;
+          const last = mine[mine.length - 1];
+          // "Mr." or a two-word line ("Yes," she said.) joins its neighbour.
+          if (last && (n < 3 || last.spans.length < 3)) { last.text += " " + s.text; last.spans = last.spans.concat(s.spans); }
+          else mine.push(s);
+        });
+        sentences.push(...mine.filter((s) => s.spans.length));
+      });
+    }
+    panel.innerHTML = `<div class="coach-head"><span class="coach-title">${ICON.mic} Konuşma pratiği</span><span class="coach-count" id="coach-count"></span><button class="icon-btn" type="button" data-coach="close" aria-label="Konuşma pratiğini kapat">${ICON.close}</button></div>
+      <p class="coach-target" id="coach-target" lang="en"></p>
+      <p class="coach-heard" id="coach-heard" aria-live="polite"></p>
+      <div class="coach-actions"><button class="btn sm" type="button" data-coach="prev" aria-label="Önceki cümle">←</button><button class="btn sm" type="button" data-coach="listen">${ICON.speak} Dinle</button><button class="btn primary coach-rec" type="button" data-coach="rec">${ICON.mic}<span>Söyle</span></button><button class="btn sm" type="button" data-coach="next" aria-label="Sonraki cümle">→</button></div>`;
+    const $target = panel.querySelector("#coach-target"), $heard = panel.querySelector("#coach-heard"), $count = panel.querySelector("#coach-count");
+    const $rec = panel.querySelector("[data-coach='rec']"), $next = panel.querySelector("[data-coach='next']");
+    function stopRec() { if (rec) { const r = rec; rec = null; r.abort(); } setRec(false); }
+    function setRec(on) { $rec.classList.toggle("listening", on); $rec.querySelector("span").textContent = on ? "Dinliyorum…" : "Söyle"; }
+    function show(i, scroll) {
+      stopRec();
+      if (!sentences.length) { $target.textContent = ""; $heard.textContent = "Bu sayfada söylenecek cümle yok."; return; }
+      idx = Math.max(0, Math.min(sentences.length - 1, i));
+      const s = sentences[idx];
+      clearMarks();
+      s.spans.forEach((sp) => sp.classList.add("coach-on"));
+      let html = "", last = 0;
+      for (const m of s.text.matchAll(L.WORD_RE)) {
+        html += esc(s.text.slice(last, m.index)) + `<span class="cw" role="button" tabindex="0">${esc(m[0])}</span>`;
+        last = m.index + m[0].length;
+      }
+      $target.innerHTML = html + esc(s.text.slice(last));
+      $heard.textContent = "Önce dinleyebilirsin. Hazır olunca Söyle'ye bas ve cümleyi İngilizce oku.";
+      $count.textContent = `Cümle ${idx + 1} / ${sentences.length}`;
+      $next.classList.remove("primary");
+      if (scroll !== false) {
+        const r = s.spans[0].getBoundingClientRect();
+        const bottom = window.innerHeight - panel.offsetHeight - 20;
+        if (r.top < 130 || r.bottom > bottom) jumpScroll(window.scrollY + r.top - Math.max(140, (bottom - 140) / 2));
+      }
+    }
+    function result(alts) {
+      const s = sentences[idx];
+      const target = s.spans.map((sp) => sp.textContent);
+      let best = null;
+      alts.forEach((a) => { const al = Coach.align(target, a); const sc = Coach.score(al); if (!best || sc > best.sc) best = { al, sc, a }; });
+      if (!best) return;
+      const cws = $target.querySelectorAll(".cw");
+      best.al.forEach((x, k) => {
+        if (cws[k]) cws[k].classList.toggle("bad", !x.ok), cws[k].classList.toggle("good", x.ok);
+        s.spans[k].classList.toggle("coach-ok", x.ok); s.spans[k].classList.toggle("coach-miss", !x.ok);
+      });
+      const pct = Math.round(best.sc * 100), n = coachCount();
+      $heard.innerHTML = `<b class="coach-score${best.sc >= 0.7 ? " good" : ""}">%${pct}</b> ${esc(coachVerdict(best.sc))} <span class="coach-said">Duyulan: “${esc(best.a)}”</span><span class="coach-today">Bugün ${n}. cümlen.</span>`;
+      if (best.sc >= 0.9 && idx < sentences.length - 1) $next.classList.add("primary");
+    }
+    panel.addEventListener("click", (ev) => {
+      const cw = ev.target.closest(".cw");
+      if (cw) { Speech.say(cw.textContent); return; }
+      const b = ev.target.closest("[data-coach]");
+      if (!b) return;
+      const act = b.dataset.coach;
+      if (act === "close") api.close();
+      else if (act === "prev") show(idx - 1);
+      else if (act === "next") show(idx + 1);
+      else if (act === "listen") { stopRec(); Speech.say(sentences[idx] ? sentences[idx].text : ""); }
+      else if (act === "rec") {
+        if (rec) { rec.stop(); return; }
+        if (!sentences[idx]) return;
+        Speech.stop();
+        setRec(true);
+        $heard.textContent = "Dinliyorum… Cümleyi oku, bitince kısa bir an bekle.";
+        rec = Coach.listen({
+          onInterim: (t) => { $heard.textContent = "“" + t + "”"; },
+          onResult: (alts) => result(alts),
+          onError: (code) => { $heard.textContent = coachError(code); },
+          onEnd: () => { rec = null; setRec(false); },
+        });
+        if (!rec) { setRec(false); $heard.textContent = coachError("busy"); }
+      }
+    });
+    panel.addEventListener("keydown", (ev) => { const cw = ev.target.closest(".cw"); if (cw && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); Speech.say(cw.textContent); } });
+    const api = {
+      get open() { return isOpen; },
+      open(start) {
+        isOpen = true; panel.hidden = false; document.body.classList.add("coaching");
+        if (button) button.setAttribute("aria-pressed", "true");
+        coachJump = (span) => api.jump(span);
+        coachStop = () => api.close();
+        build(); show(start || 0);
+      },
+      close() {
+        stopRec(); clearMarks();
+        isOpen = false; panel.hidden = true; document.body.classList.remove("coaching");
+        if (button) button.setAttribute("aria-pressed", "false");
+        coachJump = null; coachStop = null;
+      },
+      refresh() { if (isOpen) { build(); show(0, false); } },
+      jump(span) {
+        if (!isOpen) api.open();
+        const i = sentences.findIndex((s) => s.spans.includes(span));
+        if (i >= 0) show(i, false);
+      },
+    };
+    if (button) button.addEventListener("click", () => { if (isOpen) api.close(); else api.open(); });
+    return api;
+  }
 
   // ---------- toast / badge ----------
   let toastTimer = 0;
@@ -733,6 +888,7 @@
     $main.innerHTML = `
       <section class="hero">
         <div>
+          ${GAMEBOOKS.length ? `<a class="new-pill" href="#play"><span>Yeni</span>Sen Seç: hikâyeyi sen yönet, seçimini sesli söyle →</a>` : ""}
           <h1>Okudukça öğren. <em>Her kelime</em> bir dokunuş uzağında.</h1>
           <p class="lead">Seviyene uygun hikâyeleri oku; anlamını bilmediğin kelimenin üzerine gel, Türkçesi hemen çıksın. Beğendiklerini defterine kaydet, kartlarla tekrar et.</p>
           <div class="hero-actions">
@@ -751,6 +907,7 @@
         <div class="collection-grid">
           <a class="collection-link" href="#library"><span class="eyebrow">${STORIES.length} metin · A1–C2</span><h2>Hikâyeler</h2><p>Karakterler, olaylar ve farklı dünyalar. Seviyene ve sevdiğin türe göre bir hikâye seç.</p><span class="link">Hikâye kütüphanesine git →</span></a>
           <a class="collection-link articles-link" href="#articles"><span class="eyebrow">${ARTICLES.length} metin · B2–C2</span><h2>Makaleler</h2><p>Edebiyat ve anlatı üzerine denemeler. Bir fikri daha yakından incelemek için oku.</p><span class="link">Makalelere git →</span></a>
+          ${GAMEBOOKS.length ? `<a class="collection-link play-link" href="#play"><span class="eyebrow">${GAMEBOOKS.length} etkileşimli hikâye · ${GAMEBOOKS.reduce((n, g) => n + gbEndings(g).length, 0)} son</span><h2>Sen Seç</h2><p>Okuduğun hikâyede kararları sen ver. Seçimini İngilizce söyle, her sonla gece denizinde bir fener yak.</p><span class="link">Oynamaya başla →</span></a>` : ""}
           ${VIDEOS.length ? `<a class="collection-link videos-link" href="#videos"><span class="eyebrow">${VIDEOS.length} video · altyazı desteği</span><h2>Videolar</h2><p>Bilim kurgu, fantastik dünyalar, korku ve komedi: altyazı ve kelime desteğiyle İngilizce izle.</p><span class="link">Videolara göz at →</span></a>` : ""}
         </div>
       </section>
@@ -1956,6 +2113,7 @@
         </header>
         <div class="toolbar" role="toolbar" aria-label="Okuma ayarları">
           <button class="btn sm" id="listen">${ICON.play} ${isArt ? "Dinle" : "Sayfayı dinle"}</button>
+          ${Coach.ok ? `<button class="btn sm" id="coach-btn" aria-pressed="false" title="Cümleleri sesli oku, telaffuzunu kelime kelime gör">${ICON.mic} Konuşma pratiği</button>` : ""}
           <div class="seg" aria-label="Yazı boyutu"><button id="smaller" aria-label="Yazıyı küçült">A−</button><button id="bigger" aria-label="Yazıyı büyüt">A+</button></div>
           ${hoverDevice ? `<div class="seg" aria-label="İpucu modu"><button data-mode="hover" aria-pressed="${prefs.mode === "hover"}">Üzerine gel</button><button data-mode="click" aria-pressed="${prefs.mode === "click"}">Tıkla</button></div>` : ""}
           <span class="spacer"></span>
@@ -1964,7 +2122,7 @@
         ${(savedOffset > 0.05 || pageIndex > 0) && !p.done ? `<div class="resume" id="resume"><span>${isArt ? `En son %${Math.round(p.f * 100)}'te kalmıştın.` : `${pageIndex + 1}. sayfadan devam ediyorsun.`}</span><button class="btn sm primary" id="resume-btn">Kaldığın yerden devam et</button></div>` : ""}
         ${isArt ? "" : pager("top") + '<p class="page-status" id="page-status" tabindex="-1" role="status" aria-live="polite"></p>'}
         <p class="reader-help" id="reader-help">Kelimeye dokun: anlamını gör. Basılı tut: cümlenin Türkçesini gör. İlk cümle çevirisi için internet gerekir.</p>
-        <div class="reader-text" id="text" lang="en" aria-describedby="reader-help"></div>
+        <div class="reader-text coach-root" id="text" lang="en" aria-describedby="reader-help"></div>
         ${isArt ? "" : pager("bottom")}
 
         <div class="end">
@@ -1974,6 +2132,7 @@
           ${next.length ? `<section><div class="section-head"><h2>${isArt ? "Diğer makaleler" : "Sıradaki hikâyeler"}</h2></div><div class="next-up">${next.map(card).join("")}</div></section>` : ""}
           <p class="source">${src}</p>
         </div>
+        <div class="coach-panel" id="coach-panel" hidden></div>
       </article>`;
 
     const textEl = document.getElementById("text");
@@ -1981,6 +2140,7 @@
     const endEl = reader.querySelector(".end");
     document.documentElement.style.setProperty("--read-size", prefs.size + "px");
     bindText(textEl, t);
+    const coach = Coach.ok ? makeCoach(document.getElementById("coach-panel"), () => textEl, document.getElementById("coach-btn")) : null;
 
     // quiz
     const qz = document.getElementById("quiz");
@@ -2083,6 +2243,7 @@
         }
       }
       readerScroll(false);
+      if (coach) coach.refresh();
       requestAnimationFrame(() => { if (document.getElementById("text") === textEl) tracking = true; });
     }
 
@@ -2098,6 +2259,270 @@
       if (Number.isInteger(index) && index >= 0 && index < pages.length && index !== pageIndex) renderPage(index, true);
     });
     renderPage(pageIndex, false);
+  }
+
+  // ---------- interactive stories (Sen Seç) ----------
+  const ENDING_KIND = { best: "En iyi son", good: "İyi son", bad: "Kötü son", strange: "Tuhaf son" };
+  const flagList = (v) => v === undefined ? [] : Array.isArray(v) ? v : [v];
+  const choiceVisible = (c, flags) => flagList(c.requires).every((f) => flags.has(f)) && !flagList(c.unless).some((f) => flags.has(f));
+  const gbEndings = (g) => Object.keys(g.nodes).filter((k) => g.nodes[k].ending);
+  const gbFound = (g) => gbEndings(g).filter((k) => play[g.id] && play[g.id].endings && play[g.id].endings[k]);
+  const gbWords = (g) => Object.values(g.nodes).reduce((n, x) => n + x.paragraphs.join(" ").split(/\s+/).length, 0);
+  function gbState(g) {
+    let st = play[g.id];
+    if (!st || typeof st !== "object" || Array.isArray(st)) st = play[g.id] = {};
+    if (!Array.isArray(st.picks)) st.picks = [];
+    if (!st.endings || typeof st.endings !== "object") st.endings = {};
+    return st;
+  }
+  // Replay the reader's picks from the start; a trail that no longer fits the content is cut where it breaks.
+  function gbReplay(g, st) {
+    const flags = new Set(), trail = [];
+    let node = g.start;
+    const picks = [];
+    for (const pick of st.picks) {
+      const n = g.nodes[node], c = n && n.choices && n.choices[pick];
+      if (!c || !choiceVisible(c, flags) || !g.nodes[c.to]) break;
+      trail.push({ node, choice: c });
+      flagList(c.set).forEach((f) => flags.add(f));
+      node = c.to; picks.push(pick);
+    }
+    if (picks.length !== st.picks.length) { st.picks = picks; savePlay(); }
+    return { flags, trail, node };
+  }
+  const endingPips = (g) => `<span class="pips" aria-hidden="true">${gbEndings(g).map((k) => {
+    const found = play[g.id] && play[g.id].endings && play[g.id].endings[k];
+    return `<span class="pip${found ? " found kind-" + g.nodes[k].ending.kind : ""}" title="${found ? esc(ENDING_KIND[g.nodes[k].ending.kind] + ": " + g.nodes[k].ending.titleTr) : "Henüz bulunmadı"}"></span>`;
+  }).join("")}</span>`;
+  function gbCard(g) {
+    const st = play[g.id], ends = gbEndings(g).length, found = gbFound(g).length;
+    const going = st && Array.isArray(st.picks) && st.picks.length && !g.nodes[gbReplay(g, gbState(g)).node].ending;
+    const perRun = Math.max(2, Math.round(gbWords(g) / Object.keys(g.nodes).length * 9 / (WPM[g.level] || 110)));
+    return `<div class="card-shell"><a class="card gamebook-card" href="#g.${g.id}">
+      <div class="card-top"><span class="lvl lvl-${g.level}">${g.level}</span><span class="genre g-${g.genre}"><span class="dot"></span>${genreName(g.genre)}</span><span class="content-kind">Sen Seç</span>${found ? `<span class="state">${found}/${ends} son</span>` : ""}</div>
+      <h3>${esc(g.title)}</h3>
+      <div class="by">Lantern özgün etkileşimli hikâyesi</div>
+      <p class="teaser">${esc(g.summaryTr)}</p>
+      <p class="role"><b>Sen:</b> ${esc(g.roleTr)}</p>
+      <div class="gb-card-ends">${endingPips(g)}<span>${found ? `${found} / ${ends} son bulundu` : `${ends} farklı son`}</span></div>
+      <div class="meta"><span>${Object.keys(g.nodes).length} sahne</span><span>·</span><span>~${perRun} dk bir tur</span>${going ? '<span>·</span><span class="go-on">Devam et →</span>' : ""}</div>
+    </a></div>`;
+  }
+
+  // Three.js night scene, loaded only here (module script; skipped on file:// and old browsers).
+  let nightLoad = null;
+  function loadNight() {
+    if (window.LanternNight) return Promise.resolve(window.LanternNight);
+    if (nightLoad) return nightLoad;
+    nightLoad = new Promise((resolve, reject) => {
+      if (!/^https?:$/.test(location.protocol)) { reject(new Error("file")); return; }
+      try { const c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) { reject(new Error("webgl")); return; } } catch (e) { reject(e); return; }
+      window.addEventListener("lantern-night-ready", () => resolve(window.LanternNight), { once: true });
+      const s = document.createElement("script");
+      s.type = "module"; s.src = "assets/js/lantern-night.js";
+      s.onerror = () => { nightLoad = null; reject(new Error("load")); };
+      document.head.appendChild(s);
+    });
+    return nightLoad;
+  }
+
+  function viewPlay() {
+    if (!GAMEBOOKS.length) { $main.innerHTML = `<div class="empty"><h3>Etkileşimli hikâyeler hazırlanıyor</h3><p><a class="link" href="#library">Hikâyelere göz at</a></p></div>`; return; }
+    const lanterns = [];
+    GAMEBOOKS.forEach((g) => gbEndings(g).forEach((k) => {
+      const e = g.nodes[k].ending, found = !!(play[g.id] && play[g.id].endings && play[g.id].endings[k]);
+      lanterns.push({ book: g.id, bookTitle: g.title, kind: e.kind, kindName: ENDING_KIND[e.kind], title: found ? e.titleTr : "", found });
+    }));
+    const found = lanterns.filter((l) => l.found).length;
+    const lit = lanterns.some((l) => l.found && l.kind === "best");
+    $main.innerHTML = `
+      <section class="night" id="night">
+        <div class="night-stage" id="night-stage">
+          <div class="night-fallback" aria-hidden="true">${lanterns.map((l) => `<span class="fl${l.found ? " on kind-" + l.kind : ""}"></span>`).join("")}</div>
+        </div>
+        <div class="night-copy">
+          <p class="eyebrow">Sen Seç · etkileşimli hikâyeler</p>
+          <h1>Hikâyeyi <em>sen</em> yönet.</h1>
+          <p class="lead">Her sahneyi İngilizce oku, ne yapacağına sen karar ver. İstersen seçimini sesli söyle. Bulduğun her son, gece denizinde bir fener yakar.</p>
+          <p class="night-count"><b>${found}</b> / ${lanterns.length} fener yandı${lit ? " · Deniz feneri yanıyor." : " · Deniz fenerini yakmak için bir hikâyenin en iyi sonunu bul."}</p>
+        </div>
+        <div class="night-label" id="night-label" hidden></div>
+      </section>
+      <section class="section"><div class="section-head"><h2>Etkileşimli hikâyeler</h2><a class="link" href="#about">Nasıl oynanır?</a></div><div class="grid">${GAMEBOOKS.map(gbCard).join("")}</div></section>`;
+    const stage = document.getElementById("night-stage"), label = document.getElementById("night-label");
+    loadNight().then((N) => {
+      if (!stage.isConnected || !N) return;
+      const handle = N.mount(stage, {
+        lanterns, lighthouseLit: lit,
+        onHover: (l, x, y) => {
+          if (!l) { label.hidden = true; return; }
+          label.innerHTML = l.found ? `<b>${esc(l.kindName)}</b>${esc(l.title)}<span>${esc(l.bookTitle)}</span>` : `<b>Sönük fener</b>Henüz bulunmadı<span>${esc(l.bookTitle)}</span>`;
+          label.hidden = false;
+          const box = stage.getBoundingClientRect();
+          label.style.left = Math.min(box.width - 190, Math.max(10, x - box.left + 14)) + "px";
+          label.style.top = Math.max(10, y - box.top - 20) + "px";
+        },
+        onPick: (l) => { location.hash = "g." + l.book; },
+      });
+      if (handle) { stage.classList.add("has-3d"); pageCleanup = () => handle.dispose(); }
+    }).catch(() => { /* CSS fallback stays */ });
+  }
+
+  function viewGamebook(id) {
+    const g = GB_BY_ID[id];
+    if (!g) { $main.innerHTML = `<div class="empty"><h3>Bu hikâyeyi bulamadık</h3><p><a class="link" href="#play">Sen Seç'e dön</a></p></div>`; return; }
+    const st = gbState(g);
+    const all = gbEndings(g);
+    $main.innerHTML = `
+      <article class="reader gamebook">
+        <nav class="crumbs"><a href="#home">Ana sayfa</a><span>/</span><a href="#play">Sen Seç</a></nav>
+        <header class="reader-head">
+          <h1>${esc(g.title)}</h1>
+          <div class="by">Lantern özgün etkileşimli hikâyesi</div>
+          <div class="tags"><span class="lvl lvl-${g.level}">${g.level}</span><span class="genre g-${g.genre}" style="display:inline-flex;align-items:center;gap:6px"><span class="dot"></span>${genreName(g.genre)}</span>
+            <span class="sep">|</span><span>${Object.keys(g.nodes).length} sahne</span><span class="sep">|</span><span>${all.length} son</span></div>
+          <div class="teaser-box">${esc(g.summaryTr)}<span class="gb-role"><b>Sen:</b> ${esc(g.roleTr)}</span></div>
+          <div class="gb-found" id="gb-found"></div>
+        </header>
+        <div class="toolbar" role="toolbar" aria-label="Hikâye araçları">
+          <button class="btn sm" id="gb-listen">${ICON.play} Sahneyi dinle</button>
+          ${Coach.ok ? `<button class="btn sm" id="coach-btn" aria-pressed="false">${ICON.mic} Konuşma pratiği</button>` : ""}
+          <div class="seg" aria-label="Yazı boyutu"><button id="smaller" aria-label="Yazıyı küçült">A−</button><button id="bigger" aria-label="Yazıyı büyüt">A+</button></div>
+          <span class="spacer"></span>
+          <button class="btn sm ghost" id="gb-undo">${ICON.undo} Geri al</button>
+          <button class="btn sm ghost" id="gb-restart">${ICON.restart} Baştan</button>
+        </div>
+        <p class="reader-help">Kelimeye dokun: anlamını gör. Önceki sahneler sönük kalır; ipucu ararken geri dönüp okuyabilirsin. Dikkatli oku: bazı seçimler önceki ayrıntıları hatırlamanı ister.</p>
+        <div class="reader-text gb-story" id="gb-story" lang="en"></div>
+        <div class="gb-next" id="gb-next"></div>
+        ${g.phrases && g.phrases.length ? `<section class="panel gb-phrases"><h2>Bu hikâyedeki ifadeler</h2><p class="sub">Metinde kesik çizgiyle işaretlenenler.</p>
+          <dl class="phrases">${g.phrases.map((ph) => `<div><dt>${esc(ph.en)}</dt><dd>${esc(ph.tr)}</dd></div>`).join("")}</dl></section>` : ""}
+        <p class="source">Lantern için yazılmış özgün etkileşimli hikâye.</p>
+        <div class="coach-panel" id="coach-panel" hidden></div>
+      </article>`;
+    document.documentElement.style.setProperty("--read-size", prefs.size + "px");
+    const storyEl = document.getElementById("gb-story"), nextEl = document.getElementById("gb-next"), foundEl = document.getElementById("gb-found");
+    const phrases = prepPhrases(g);
+    bindText(storyEl, g); bindText(nextEl, g);
+    const coach = Coach.ok ? makeCoach(document.getElementById("coach-panel"), () => document.getElementById("gb-now"), document.getElementById("coach-btn")) : null;
+    let visible = [], voice = null, lastNode = null;
+    const setSize = (d) => { prefs.size = Math.min(26, Math.max(15, prefs.size + d)); document.documentElement.style.setProperty("--read-size", prefs.size + "px"); savePrefs(); };
+    document.getElementById("smaller").addEventListener("click", () => setSize(-1));
+    document.getElementById("bigger").addEventListener("click", () => setSize(1));
+
+    function drawFound() {
+      const f = gbFound(g).length;
+      foundEl.innerHTML = `${endingPips(g)}<span>${f ? `Bulduğun sonlar: <b>${f} / ${all.length}</b>` : `Bu hikâyenin ${all.length} farklı sonu var.`}</span>`;
+    }
+    function render(move) {
+      Speech.stop(); Tip.hide();
+      if (voice) { voice.abort(); voice = null; }
+      const { flags, trail, node } = gbReplay(g, st);
+      const n = g.nodes[node];
+      storyEl.innerHTML = trail.map((s, i) => `<section class="gb-scene past" data-step="${i}">${renderBody(g, g.nodes[s.node].paragraphs)}<p class="gb-chosen"><span class="gb-arrow">→</span> ${renderInline(smart(s.choice.text), phrases)}</p></section>`).join("") +
+        `<section class="gb-scene now coach-root${move ? " enter" : ""}" id="gb-now">${renderBody(g, n.paragraphs)}</section>`;
+      markSaved(storyEl);
+      document.getElementById("gb-undo").disabled = !trail.length;
+      document.getElementById("gb-restart").disabled = !trail.length;
+      let fresh = false;
+      if (n.ending) {
+        if (!st.endings[node]) { st.endings[node] = Date.now(); fresh = true; }
+        savePlay();
+        const e = n.ending;
+        nextEl.innerHTML = `<div class="gb-ending kind-${e.kind}">
+          <span class="gb-ending-kind">${ICON.lantern} ${ENDING_KIND[e.kind]}${fresh ? ' · <b>Yeni son!</b>' : ""}</span>
+          <h2>${esc(e.titleTr)}</h2>
+          <p>${esc(e.noteTr)}</p>
+          <ul class="gb-ending-list">${all.map((k) => {
+            const ek = g.nodes[k].ending, got = st.endings[k];
+            return `<li class="${got ? "found kind-" + ek.kind : ""}${k === node ? " here" : ""}"><span class="pip${got ? " found kind-" + ek.kind : ""}"></span>${got ? `<span>${esc(ek.titleTr)}</span><small>${ENDING_KIND[ek.kind]}</small>` : "<span>??? · henüz bulunmadı</span>"}</li>`;
+          }).join("")}</ul>
+          <div class="gb-ending-actions"><button class="btn primary" type="button" data-gb="restart">${ICON.restart} Baştan oyna</button><button class="btn" type="button" data-gb="undo">${ICON.undo} Son kararımı değiştir</button><a class="btn ghost" href="#play">Diğer hikâyeler</a></div>
+        </div>`;
+        if (fresh) toast(gbFound(g).length === all.length ? "Tüm sonları buldun! Bütün fenerler yandı." : "Yeni bir son buldun · bir fener yandı");
+        visible = [];
+      } else {
+        visible = n.choices.map((c, i) => ({ c, i })).filter((x) => choiceVisible(x.c, flags));
+        nextEl.innerHTML = `<div class="gb-choices-head"><h2>Ne yaparsın?</h2>${Coach.ok ? `<button class="btn sm" type="button" id="gb-voice">${ICON.mic} <span>Sesle seç</span></button>` : ""}</div>
+          <ol class="gb-choices" lang="en">${visible.map((x, k) => `<li class="gb-choice" data-c="${x.i}"><span class="gb-key" aria-hidden="true">${k + 1}</span><span class="gb-choice-text">${renderInline(smart(x.c.text), phrases)}</span><button class="btn sm primary gb-go" type="button" data-c="${x.i}" aria-label="${esc("Bunu seç: " + x.c.text)}">Seç</button></li>`).join("")}</ol>
+          <p class="gb-voice-note" id="gb-voice-note" aria-live="polite">${Coach.ok ? "Bir seçeneği İngilizce söyleyerek de seçebilirsin." : hoverDevice ? "Klavyede 1–" + visible.length + " tuşlarıyla da seçebilirsin." : ""}</p>`;
+        markSaved(nextEl);
+      }
+      lastNode = node;
+      drawFound();
+      if (coach) coach.refresh();
+      if (move) {
+        const now = document.getElementById("gb-now");
+        const offset = document.querySelector(".topbar").offsetHeight + $main.querySelector(".toolbar").offsetHeight + 16;
+        jumpScroll(window.scrollY + now.getBoundingClientRect().top - offset);
+      }
+    }
+    function choose(i) {
+      if (!visible.some((x) => x.i === i)) return;
+      st.picks.push(i); savePlay(); render(true);
+    }
+    function undo() { if (st.picks.length) { st.picks.pop(); savePlay(); render(true); } }
+    function restart() { st.picks = []; savePlay(); render(false); jumpScroll(0); }
+    function listenVoice(btn) {
+      const note = document.getElementById("gb-voice-note");
+      if (voice) { voice.stop(); return; }
+      Speech.stop(); Tip.hide();
+      const label = btn.querySelector("span");
+      btn.classList.add("listening"); label.textContent = "Dinliyorum…";
+      note.textContent = "Bir seçeneği İngilizce söyle…";
+      const lists = visible.map((x) => wordsOf(x.c.text));
+      voice = Coach.listen({
+        onInterim: (t) => { note.textContent = "“" + t + "”"; },
+        onResult: (alts) => {
+          const best = Coach.bestChoice(lists, alts);
+          if (best.index < 0) { note.innerHTML = `Duyulan: “${esc(best.heard)}”. Hangi seçenek olduğunu anlayamadım; tekrar dene ya da dokunarak seç.`; return; }
+          const pick = visible[best.index];
+          const li = nextEl.querySelector(`.gb-choice[data-c="${pick.i}"]`);
+          if (li) li.classList.add("heard");
+          note.innerHTML = `Duyulan: “${esc(best.heard)}” → <b>${best.index + 1}. seçenek</b> (%${Math.round(Math.max(0, best.score) * 100)} eşleşme)`;
+          coachCount();
+          setTimeout(() => { if (nextEl.isConnected && lastNode === gbReplay(g, st).node) choose(pick.i); }, 900);
+        },
+        onError: (code) => { note.textContent = coachError(code); },
+        onEnd: () => { voice = null; if (btn.isConnected) { btn.classList.remove("listening"); label.textContent = "Sesle seç"; } },
+      });
+      if (!voice) { btn.classList.remove("listening"); label.textContent = "Sesle seç"; note.textContent = coachError("busy"); }
+    }
+    nextEl.addEventListener("click", (ev) => {
+      const act = ev.target.closest("[data-gb]");
+      if (act) { if (act.dataset.gb === "restart") restart(); else undo(); return; }
+      const vb = ev.target.closest("#gb-voice");
+      if (vb) { listenVoice(vb); return; }
+      const go = ev.target.closest(".gb-go");
+      if (go) { choose(+go.dataset.c); return; }
+      const li = ev.target.closest(".gb-choice");
+      // Touch: a tap on a word shows its meaning; the Seç button chooses. Hover devices: the whole row chooses.
+      if (li && (!ev.target.closest(".w") || (hoverDevice && prefs.mode === "hover"))) choose(+li.dataset.c);
+    });
+    document.getElementById("gb-undo").addEventListener("click", undo);
+    document.getElementById("gb-restart").addEventListener("click", restart);
+    const listenBtn = document.getElementById("gb-listen");
+    listenBtn.addEventListener("click", () => {
+      if (Speech.active) { Speech.stop(); return; }
+      const blocks = [...document.querySelectorAll("#gb-now p")];
+      listenBtn.innerHTML = ICON.stop + " Durdur";
+      Speech.readBlocks(blocks, 0, (b) => blocks.forEach((x) => x.classList.toggle("speaking", x === b)), () => {
+        if (listenBtn.isConnected) listenBtn.innerHTML = ICON.play + " Sahneyi dinle";
+        blocks.forEach((b) => b.classList.remove("speaking"));
+      });
+    });
+    const onKey = (ev) => {
+      if (ev.target.closest("input, select, textarea") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const k = Number(ev.key);
+      if (k >= 1 && k <= visible.length) { ev.preventDefault(); choose(visible[k - 1].i); }
+    };
+    document.addEventListener("keydown", onKey);
+    pageCleanup = () => { document.removeEventListener("keydown", onKey); if (voice) voice.abort(); };
+    render(false);
+    if (st.picks.length) {
+      const now = document.getElementById("gb-now");
+      requestAnimationFrame(() => { if (now.isConnected) jumpScroll(window.scrollY + now.getBoundingClientRect().top - 140); });
+    }
   }
 
   function viewWords(tab) {
@@ -2205,6 +2630,10 @@
         <li><strong>Tıkla ve kaydet.</strong> Tıklayınca kutu sabitlenir: sesli dinle, deftere ekle ya da Tureng'de aç. Telefonda dokunman yeterli. Bir kelimeye basılı tutarsan tüm cümlenin Türkçe çevirisi açılır; kutudaki “Cümleyi çevir” düğmesini de kullanabilirsin. Cümle MyMemory'ye gönderilerek otomatik çevrilir. İlk çeviri internet gerektirir; son çevrilen cümleler bu tarayıcıda saklanır.</li>
         <li><strong>Kartlarla tekrar et.</strong> Defterindeki kelimeler, geçtikleri cümleyle birlikte aralıklı tekrar kartlarına dönüşür. Bildiğin kart daha seyrek, bilmediğin daha sık gelir.</li>
       </ol>
+      ${GAMEBOOKS.length ? `<h2>Sen Seç: etkileşimli hikâyeler</h2>
+      <p><a href="#play">Sen Seç</a> bölümünde hikâyeyi sen yönetirsin. Her sahnenin sonunda İngilizce seçenekler çıkar; birine dokun ya da <strong>Sesle seç</strong> düğmesine basıp seçeneği İngilizce söyle. Bazı kararlar önceki sahnelerdeki küçük ayrıntıları hatırlamanı ister; dikkatli okursan en iyi sona ulaşırsın. Her hikâyenin birden çok sonu vardır. Bulduğun her son, Sen Seç sayfasındaki gece denizinde bir fener yakar. <strong>Geri al</strong> son kararını değiştirir; ilerlemen bu tarayıcıda saklanır.</p>` : ""}
+      <h2>Konuşma pratiği</h2>
+      <p>Okuma ekranındaki <strong>Konuşma pratiği</strong> düğmesi sayfayı cümle cümle çalıştırır: önce dinle, sonra <strong>Söyle</strong>'ye basıp cümleyi sesli oku. Doğru söylediğin kelimeler yeşil, tekrar denemen gerekenler kırmızı olur; kırmızı bir kelimeye dokunursan nasıl okunduğunu duyarsın. Bir kelimeye dokunup <em>Bu cümleyi söyle</em> diyerek istediğin cümleye geçebilirsin. Ses tanıma tarayıcının kendi hizmetini kullanır: Chrome, Edge ve güncel iPhone/Android tarayıcılarında çalışır, internet ve mikrofon izni gerekir. Lantern sesini saklamaz; tanıma için ses, tarayıcının kendi hizmetine (ör. Chrome’da Google) gönderilir.</p>
       <h2>Hangi seviyedeyim?</h2>
       <p>Seviyeler Avrupa Ortak Dil Çerçevesi'ne (CEFR) göredir. Bir hikâyede sayfa başına beşten fazla kelimeye bakıyorsan bir alt seviyeyi dene; hiç bakmıyorsan bir üste çık.</p>
       <div class="table-wrap"><table class="cefr"><thead><tr><th>Seviye</th><th>Ne okuyabilirsin</th><th>Lantern'de</th></tr></thead><tbody>
@@ -2235,7 +2664,7 @@
   }
 
   // ---------- router ----------
-  let readerScroll = null, readerFlush = null, videoCleanup = null;
+  let readerScroll = null, readerFlush = null, videoCleanup = null, pageCleanup = null;
   const $back = document.getElementById("nav-back");
   const initialDepth = history.state && history.state.lanternDepth;
   let navigationDepth = Number.isInteger(initialDepth) && initialDepth >= 0 ? initialDepth : 0;
@@ -2247,7 +2676,7 @@
     if (navigationDepth > 0) { history.back(); return; }
     const h = location.hash.slice(1);
     const text = h.startsWith("s.") && BY_ID[h.slice(2)];
-    const fallback = text ? COLLECTIONS[text.type].route : h.startsWith("s.") ? "library" : h.startsWith("v.") ? "videos" : "home";
+    const fallback = text ? COLLECTIONS[text.type].route : h.startsWith("s.") ? "library" : h.startsWith("v.") ? "videos" : h.startsWith("g.") ? "play" : "home";
     // Direct links have no proven in-app predecessor; stay inside Lantern.
     history.replaceState(Object.assign({}, history.state, { lanternDepth: 0 }), "", "#" + fallback);
     route();
@@ -2276,11 +2705,14 @@
     $back.disabled = h === "home" && navigationDepth === 0;
     if (readerFlush) readerFlush();
     if (videoCleanup) { videoCleanup(); videoCleanup = null; }
+    if (pageCleanup) { const f = pageCleanup; pageCleanup = null; try { f(); } catch (e) { /* view already gone */ } }
+    if (coachStop) coachStop();
+    document.body.classList.remove("coaching");
     Speech.stop(); Tip.hide();
     readerScroll = null; readerFlush = null; cardKeys = null; shelfDraw = null;
     jumpScroll(0);
     document.querySelector("#progress span").style.width = "0";
-    const section = h.startsWith("s.") ? (COLLECTIONS[BY_ID[h.slice(2)]?.type]?.route || "library") : h.startsWith("v.") ? "videos" : h;
+    const section = h.startsWith("s.") ? (COLLECTIONS[BY_ID[h.slice(2)]?.type]?.route || "library") : h.startsWith("v.") ? "videos" : h.startsWith("g.") ? "play" : h;
     document.querySelectorAll("[data-nav]").forEach((a) => { if (a.dataset.nav === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const activeNav = document.querySelector(".nav [aria-current='page']");
     if (activeNav) {
@@ -2290,6 +2722,8 @@
     }
     if (h.startsWith("s.")) viewReader(h.slice(2));
     else if (h.startsWith("v.")) viewVideo(h.slice(2));
+    else if (h.startsWith("g.")) viewGamebook(h.slice(2));
+    else if (h === "play") viewPlay();
     else if (h === "library") viewLibrary();
     else if (h === "articles") viewArticles();
     else if (h === "videos") viewVideos();
@@ -2299,7 +2733,8 @@
     else viewHome();
     const t = h.startsWith("s.") && BY_ID[h.slice(2)];
     const video = h.startsWith("v.") && VIDEO_BY_ID[h.slice(2)];
-    document.title = video ? `${video.title} · Lantern English` : h === "videos" ? "Videolar · Lantern English" : t ? `${t.title} · Lantern English` : h === "my-library" ? "Kitaplığım · Lantern English" : "Lantern English";
+    const gamebook = h.startsWith("g.") && GB_BY_ID[h.slice(2)];
+    document.title = gamebook ? `${gamebook.title} · Sen Seç · Lantern English` : h === "play" ? "Sen Seç · Lantern English" : video ? `${video.title} · Lantern English` : h === "videos" ? "Videolar · Lantern English" : t ? `${t.title} · Lantern English` : h === "my-library" ? "Kitaplığım · Lantern English" : "Lantern English";
   }
 
   // ---------- installable app (PWA) ----------

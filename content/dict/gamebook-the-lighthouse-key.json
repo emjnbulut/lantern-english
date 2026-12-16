@@ -1,0 +1,6 @@
+{
+  "dustpan": { "pos": "isim", "tr": "faraş" },
+  "eggcup": { "pos": "isim", "tr": "yumurtalık" },
+  "matchbox": { "pos": "isim", "tr": "kibrit kutusu" },
+  "raincoat": { "pos": "isim", "tr": "yağmurluk" }
+}

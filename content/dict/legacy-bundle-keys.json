@@ -1,0 +1,246 @@
+{
+  "aesthetic": {
+    "pos": "sıfat",
+    "tr": "estetik"
+  },
+  "agricultural": {
+    "pos": "sıfat",
+    "tr": "tarımsal"
+  },
+  "boar": {
+    "pos": "isim",
+    "tr": "erkek domuz, yaban domuzu"
+  },
+  "burma": {
+    "pos": "isim",
+    "tr": "Burma (bugünkü Myanmar)"
+  },
+  "censorship": {
+    "pos": "isim",
+    "tr": "sansür"
+  },
+  "circular": {
+    "pos": "sıfat",
+    "tr": "dairesel, döngüsel"
+  },
+  "colonial": {
+    "pos": "sıfat",
+    "tr": "sömürgeci, sömürgeyle ilgili"
+  },
+  "compression": {
+    "pos": "isim",
+    "tr": "sıkıştırma, yoğunlaştırma"
+  },
+  "conspire": {
+    "pos": "fiil",
+    "tr": "komplo kurmak, gizlice anlaşmak"
+  },
+  "constitution": {
+    "pos": "isim",
+    "tr": "anayasa, yapı"
+  },
+  "copyright": {
+    "pos": "isim",
+    "tr": "telif hakkı"
+  },
+  "cynical": {
+    "pos": "sıfat",
+    "tr": "alaycı, her şeyden şüphe eden"
+  },
+  "democratic": {
+    "pos": "sıfat",
+    "tr": "demokratik"
+  },
+  "dictatorship": {
+    "pos": "isim",
+    "tr": "diktatörlük"
+  },
+  "disloyal": {
+    "pos": "sıfat",
+    "tr": "sadakatsiz"
+  },
+  "disloyalty": {
+    "pos": "isim",
+    "tr": "sadakatsizlik"
+  },
+  "equality": {
+    "pos": "isim",
+    "tr": "eşitlik"
+  },
+  "euphemism": {
+    "pos": "isim",
+    "tr": "örtmece"
+  },
+  "expulsion": {
+    "pos": "isim",
+    "tr": "kovulma, sürgün"
+  },
+  "farmhouse": {
+    "pos": "isim",
+    "tr": "çiftlik evi"
+  },
+  "farmyard": {
+    "pos": "isim",
+    "tr": "çiftlik avlusu"
+  },
+  "franco": {
+    "pos": "isim",
+    "tr": "özel isim; İspanyol diktatör Francisco Franco"
+  },
+  "goodwill": {
+    "pos": "isim",
+    "tr": "iyi niyet"
+  },
+  "guideline": {
+    "pos": "isim",
+    "tr": "yönerge, kılavuz ilke"
+  },
+  "idealistic": {
+    "pos": "sıfat",
+    "tr": "idealist, ülkücü"
+  },
+  "identification": {
+    "pos": "isim",
+    "tr": "tanımlama, eşleştirme, kimlik"
+  },
+  "intermediate": {
+    "pos": "sıfat",
+    "tr": "orta düzey, ara"
+  },
+  "killing": {
+    "pos": "isim",
+    "tr": "öldürme, cinayet"
+  },
+  "lenin": {
+    "pos": "isim",
+    "tr": "özel isim; Rus devrim lideri Vladimir Lenin"
+  },
+  "marx": {
+    "pos": "isim",
+    "tr": "özel isim; Alman düşünür Karl Marx"
+  },
+  "pessimism": {
+    "pos": "isim",
+    "tr": "karamsarlık"
+  },
+  "preface": {
+    "pos": "isim",
+    "tr": "önsöz"
+  },
+  "raven": {
+    "pos": "isim",
+    "tr": "kuzgun"
+  },
+  "rebellion": {
+    "pos": "isim",
+    "tr": "isyan, ayaklanma"
+  },
+  "redefine": {
+    "pos": "fiil",
+    "tr": "yeniden tanımlamak"
+  },
+  "regime": {
+    "pos": "isim",
+    "tr": "rejim, yönetim biçimi"
+  },
+  "relic": {
+    "pos": "isim",
+    "tr": "kalıntı, kutsal emanet"
+  },
+  "rename": {
+    "pos": "fiil",
+    "tr": "yeniden adlandırmak"
+  },
+  "reshape": {
+    "pos": "fiil",
+    "tr": "yeniden biçimlendirmek"
+  },
+  "restrain": {
+    "pos": "fiil",
+    "tr": "dizginlemek, sınırlamak"
+  },
+  "revolutionary": {
+    "pos": "sıfat/isim",
+    "tr": "devrimci"
+  },
+  "rewrite": {
+    "pos": "fiil",
+    "tr": "yeniden yazmak, baştan yazmak"
+  },
+  "rewritten": {
+    "pos": "fiil",
+    "tr": "yeniden yazılmış"
+  },
+  "schoolroom": {
+    "pos": "isim",
+    "tr": "sınıf, ders odası"
+  },
+  "secretive": {
+    "pos": "sıfat",
+    "tr": "gizemli, sır saklayan"
+  },
+  "slaughterer": {
+    "pos": "isim",
+    "tr": "kasap, mezbahacı"
+  },
+  "slogan": {
+    "pos": "isim",
+    "tr": "slogan, parola, kısa söylem"
+  },
+  "socialism": {
+    "pos": "isim",
+    "tr": "sosyalizm"
+  },
+  "socialist": {
+    "pos": "sıfat/isim",
+    "tr": "sosyalist"
+  },
+  "soviet": {
+    "pos": "sıfat",
+    "tr": "Sovyet, Sovyetler Birliği'ne ait"
+  },
+  "spain": {
+    "pos": "isim",
+    "tr": "İspanya"
+  },
+  "stalin": {
+    "pos": "isim",
+    "tr": "özel isim; Sovyet lider Josef Stalin"
+  },
+  "summarise": {
+    "pos": "fiil",
+    "tr": "özetlemek"
+  },
+  "teaching": {
+    "pos": "isim",
+    "tr": "öğreti, öğretmenlik"
+  },
+  "tehran": {
+    "pos": "isim",
+    "tr": "Tahran"
+  },
+  "temperament": {
+    "pos": "isim",
+    "tr": "mizaç, huy"
+  },
+  "trotsky": {
+    "pos": "isim",
+    "tr": "özel isim; Sovyet devrimci Leon Troçki"
+  },
+  "tsar": {
+    "pos": "isim",
+    "tr": "çar"
+  },
+  "unconcerned": {
+    "pos": "sıfat",
+    "tr": "kayıtsız, umursamaz"
+  },
+  "wartime": {
+    "pos": "isim",
+    "tr": "savaş zamanı, savaş dönemi"
+  },
+  "watchful": {
+    "pos": "sıfat",
+    "tr": "tetikte, uyanık"
+  }
+}

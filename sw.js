@@ -4,8 +4,8 @@ const VERSION = "9d5321d38e";
 const CACHE = "lantern-" + VERSION;
 const SHELL = [
   "./", "index.html", "manifest.webmanifest",
-  "assets/css/style.css", "assets/js/lemmatize.js", "assets/js/app.js",
-  "data/library.js", "data/dict.js", "data/videos.js",
+  "assets/css/style.css", "assets/js/lemmatize.js", "assets/js/coach.js", "assets/js/app.js",
+  "data/library.js", "data/dict.js", "data/videos.js", "data/gamebooks.js",
   "assets/icons/icon.svg", "assets/icons/icon-192.png", "assets/icons/icon-512.png",
 ];
 
