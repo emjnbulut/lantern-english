@@ -93,8 +93,9 @@ function mount(el, opts) {
   const n = lanterns.length;
   const items = lanterns.map((l, i) => {
     const t = n > 1 ? i / (n - 1) : 0.5;
-    const x = -7 + t * 12.5 + (rand(i + 7) - 0.5) * 0.9;
-    const z = 1.2 + (rand(i + 31) - 0.5) * 3.4 + (i % 2) * 0.9;
+    // Spread along the bay; the golden-ratio step keeps neighbours at different depths.
+    const x = -7.5 + t * 13.5 + (rand(i + 7) - 0.5) * 0.5;
+    const z = 0.4 + ((i * 0.618034) % 1) * 4.2;
     const color = new THREE.Color(l.found ? KIND_COLOR[l.kind] || 0xffcf6e : 0x2b3244);
     const group = new THREE.Group();
     const body = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.25, 0.42, 14)),
