@@ -1,0 +1,8 @@
+{
+  "basin": { "pos": "isim", "tr": "lavabo, leğen, havza" },
+  "landslide": { "pos": "isim", "tr": "heyelan, toprak kayması" },
+  "nap": { "pos": "isim/fiil", "tr": "kısa uyku, kestirmek" },
+  "thumbprint": { "pos": "isim", "tr": "başparmak izi" },
+  "washbasin": { "pos": "isim", "tr": "lavabo, el yıkama teknesi" },
+  "washstand": { "pos": "isim", "tr": "lavabo sehpası, lavabo tezgâhı" }
+}

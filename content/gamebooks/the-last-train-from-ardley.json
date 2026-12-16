@@ -1,0 +1,440 @@
+{
+  "id": "the-last-train-from-ardley",
+  "type": "gamebook",
+  "title": "The Last Train from Ardley",
+  "author": "Lantern Original",
+  "level": "B2",
+  "genre": "mystery",
+  "summaryTr": "Bir heyelan yüzünden gece treni Ardley İstasyonu’nda mahsur kalıyor. Ünlü kemancı Odile Marsh’ın paha biçilmez kemanı kilitli bir kompartımandan kaybolunca gerçeği ortaya çıkarmak için önünde altı saat var.",
+  "roleTr": "Yerel bir gazetede staj yapan on dokuz yaşında bir muhabirsin.",
+  "start": "delay",
+  "nodes": {
+    "delay": {
+      "paragraphs": [
+        "By the time the last train reaches Ardley, you have written a whole newspaper article about a pear. It won first prize at the autumn fair, and its owner has asked you to leave out its weight. You are nineteen, a trainee journalist, and already you have a difficult decision to make.",
+        "After a slow climb through the hills, the night train stops beside a tiny mountain station. Wet November leaves stick to the windows. Mr Pike, the conductor, announces that a landslide has blocked the line ahead. “We'll be here until six. The two bells for supper will ring ten minutes after our usual departure time, even if we're still here.”",
+        "You share the old sleeping carriage with nine strangers, counting Mr Pike and a sleeping baby. The most famous of them, the violinist Odile Marsh, locks compartment Four at a quarter to midnight. You hold her tea while she tries the handle twice. You go back to studying the photograph of your pear. Later, two bells ring. About half a minute afterwards you hear a long scrape and a little metallic laugh.",
+        "At midnight Odile unlocks Four and calls you in. The window is still fastened from inside. The space under her seat is empty. Her violin, over seventy years old and worth more than a house on your street, has disappeared. “You saw me lock it,” she says. “Please help me find it before somebody calls the papers.” You turn your press card over. You have six hours and half a notebook left."
+      ],
+      "choices": [
+        { "text": "Look under the seat with Odile.", "to": "four", "set": "scent" },
+        { "text": "Find out who else was watching.", "to": "teacher" },
+        { "text": "Take the cold tea back to the dining car.", "to": "tea" }
+      ]
+    },
+    "four": {
+      "paragraphs": [
+        "Odile lifts the wooden seat against the wall. Beneath it lies a long, shallow luggage box lined with green canvas. At the end nearest your feet, a long stretch of bare wood is quite free of dust. Something has been covering it until quite recently.",
+        "“I put the case flat on that cloth. The end with the broken catch went in first, towards the washbasin.” She points along the train, towards the next compartment. “I tied that end shut with a red ribbon. If you pull on the ribbon, the lid comes open.”",
+        "She rubs her hands together, and suddenly the little room smells of bitter oranges. It's a cream she uses after every concert. She had just rubbed some in before putting the violin away. A greasy mark in the shape of a thumbprint on the low wooden edge beneath the basin smells exactly the same. “How odd,” she says. “My hands were on the leather. I never touched that bit of wood.”",
+        "You get down on your stomach. Beyond the mark, the cloth disappears into darkness. The front of the box is too high for you to see very far in. Mr Pike has taken the only torch to search the platform. “Would you mind looking quite carefully?” says Odile. “It's the only violin I've ever owned.”"
+      ],
+      "choices": [
+        { "text": "Ask the passengers what they saw.", "to": "teacher" },
+        { "text": "Look for someone who knows this carriage.", "to": "tea" },
+        { "text": "Ask Mr Pike to gather everyone.", "to": "meeting" }
+      ]
+    },
+    "teacher": {
+      "paragraphs": [
+        "At the end of the carriage, a retired schoolteacher is drawing a plan on the back of a menu. You recognise the little square plates of the dining car and the long line of the corridor. The teacher has even copied the pear from the photograph on your table.",
+        "“Mrs Bell,” she says, offering you a hand. “And yes, I've heard all the jokes about supper.” She puts a cross beside Four. When the two bells rang, she says, a young man in a brown coat opened that door. He was holding his ticket between his teeth as he went in.",
+        "You ask how she could read the number from the dining car. “I couldn't. I counted the doors earlier. I taught small children for forty years, so you can trust me to count to four.”",
+        "Across the room a student in a brown coat is cutting a piece of bread into tiny squares. His ticket lies beside his plate. Mrs Bell offers to let you try her chair. Something under it is making a low, steady noise, rather like a distant engine."
+      ],
+      "choices": [
+        { "text": "Try the view from her chair.", "to": "seat", "set": "view" },
+        { "text": "Look under the chair first.", "to": "cat" },
+        { "text": "Take her drawing to Mr Pike.", "to": "meeting" }
+      ]
+    },
+    "tea": {
+      "paragraphs": [
+        "The dining car smells of onions and wet wool. Three sisters from the coast have taken charge of the soup, having decided that Mr Pike cuts the bread too thin. The youngest sister gives you a bowl and asks how long you have worked for the railway.",
+        "You explain that you work for the local paper. A student beside you immediately puts his ticket in his pocket. A moment later he takes it out again, as if the first movement might have looked suspicious.",
+        "“Do you know anything about these old trains?” you ask. He says he knows that the heating in Five doesn't work. His ticket confirms that he has paid for a bed in that compartment. He has also paid for a blanket, which has so far failed to appear.",
+        "A retired teacher at the next table has been listening. “I watched that young man go into Four at the supper bells,” she whispers. “I'm Mrs Bell. Sit here and see for yourself.” The student pulls his brown coat tighter around him."
+      ],
+      "choices": [
+        { "text": "Sit where Mrs Bell was sitting.", "to": "seat", "set": "view" },
+        { "text": "Ask Mr Pike to hear both sides.", "to": "meeting" },
+        { "text": "Close your eyes until the soup cools.", "to": "nap" }
+      ]
+    },
+    "seat": {
+      "paragraphs": [
+        "The chair is so low that your chin nearly touches the table. Mrs Bell explains that she chose it because it was the only one with room underneath for the station cat. The cat has since changed its mind about sharing.",
+        "From here you can see part of the corridor through a narrow glass panel. A cupboard blocks most of the view. Only one compartment door is visible, and the number is too high to read. A small painted bird flies across the bottom of the door.",
+        "You ask one of the sisters to walk down the corridor. She waves a spoon as she passes each door. You see the spoon once, just above the bird, then nothing until she comes back. Mrs Bell takes your place and tries the experiment herself.",
+        "“I shall have to rub out one of my crosses,” she says at last. “I do hope it's the right one.” She hands you her pencil and you draw the bird in your notebook. Under the table, the cat has taken a considerable interest in the end of your pencil case."
+      ],
+      "choices": [
+        { "text": "Show Mr Pike the drawing.", "to": "meeting" },
+        { "text": "See what the cat has found.", "to": "cat" }
+      ]
+    },
+    "cat": {
+      "paragraphs": [
+        "The station cat has found the loose thread that holds your pencil case together. You follow the thread under two tables and round the feet of a woman holding a sleeping baby. By the time you reach the baby, the cat has made a small blue nest.",
+        "On its collar hangs a flat piece of brass with the words “Return to Ardley” on one side. On the other side somebody has written “Again” in black ink. When the cat shakes its head, the brass taps against a little metal ring.",
+        "Could that be the sound you heard after the bells? You borrow a spoon and gently strike the ring. The cat looks offended. The sound is high and sharp, quite different from the long scrape and the rolling metallic laugh you remember.",
+        "Through the open carriage door you can see a line of paw prints on the wet platform. They lead straight to the station office. One of the sisters offers you a piece of fish and an opinion about cats who travel without tickets."
+      ],
+      "choices": [
+        { "text": "Follow the prints to the station office.", "to": "return-ticket" },
+        { "text": "Give back the spoon and join Mr Pike.", "to": "meeting" }
+      ]
+    },
+    "meeting": {
+      "paragraphs": [
+        "By one in the morning, Mr Pike has searched the platform and both carriages. He calls a meeting in the dining car, under a notice which says that passengers must be allowed to eat in peace. You introduce yourself properly. “A reporter?” Odile closes one hand round her key. “Well, at least I know which paper to buy.”",
+        "The conductor lays out the spare keys, each inside a paper envelope with an unbroken seal. On this train, he explains, even the pictures on the doors are fixed by railway rules. Four has a running hare, Five a flying swallow. The pictures help children find their beds at night.",
+        "Mrs Bell, a retired teacher, says she saw a student in a brown coat open Four at the supper bells. He says he went into his own room, Five, to look for a blanket. He offers his ticket as proof. It says “Five, lower bed, one blanket paid for.” That proves where he was supposed to sleep, you think, which is a slightly different matter.",
+        "“Before or after I locked up?” asks Odile. Mrs Bell thinks the bells rang at twenty to twelve. Mr Pike was serving soup and didn't check his watch. You know the bells came later, but how much later? You remember his announcement and the folded railway timetable in your pocket."
+      ],
+      "choices": [
+        { "text": "Check the timetable against the announcement.", "to": "timetable" },
+        { "text": "Check the view from Mrs Bell's chair.", "to": "spoon", "unless": "view", "set": "view" },
+        { "text": "Ask them to describe the sound after the bells.", "to": "hearing" },
+        { "text": "Rest your head on your coat for a minute.", "to": "nap" }
+      ]
+    },
+    "spoon": {
+      "paragraphs": [
+        "Mrs Bell lets you have her chair. She has been sitting on a folded newspaper. When you hand it back, she asks if you wrote the article about the new swimming pool. You did. She liked it, although she would have liked to know how deep the pool was.",
+        "You settle down to study the view. A cupboard beside the glass panel cuts off most of the corridor. You can see a strip of floor and most of one door, except for the number at the top. Somebody has painted a little bird in flight on the wood.",
+        "With a spoon in his hand, Mr Pike walks along the corridor. You ask him to stop and hold the spoon against each door in turn. It flashes into view just once, beside the bird. You draw what you saw in your notebook.",
+        "When he returns, Mrs Bell has a question for him. “That supper bell of yours. Does it ring at the same time all year round?”"
+      ],
+      "choices": [
+        { "text": "Look up the times in your pocket timetable.", "to": "timetable" },
+        { "text": "Ask the passengers about the scrape instead.", "to": "hearing" }
+      ]
+    },
+    "timetable": {
+      "paragraphs": [
+        "The timetable has been folded so often that Ardley has almost fallen out of it. You spread it across two plates and hold the corners down with salt pots. Beside you, Mrs Bell puts on a second pair of glasses over the first.",
+        "There are two services on this line. From May until the end of September, the last train leaves Ardley at 23:45. For the rest of the year it arrives at 23:35 and leaves at 23:40. At the bottom of the page a little knife and fork mark the trains that serve supper.",
+        "The woman with the baby comes over. She has been keeping a record of every meal her son has had since Monday. “If you can give me the time of those bells, I might have something useful for you. I was awake on and off all evening.”",
+        "You look at the wet leaves against the black window and remember what Mr Pike said when the train stopped. He gave you the rule for supper, even on a night like this."
+      ],
+      "choices": [
+        { "text": "Try twenty to twelve.", "to": "early" },
+        { "text": "Try five to twelve.", "to": "summer" },
+        { "text": "Try ten to twelve.", "to": "late", "set": "bell" }
+      ]
+    },
+    "late": {
+      "paragraphs": [
+        "“Ten to twelve,” you say. “Ten minutes after the winter departure.” The woman runs a finger down her list and stops at 23:50. Beside the time she has drawn a very small, very angry face.",
+        "“I was giving him his milk when those bells went off. He dropped the bottle and gave me that look.” She shows you the next line. “Then the little metal dish beside me started dancing. He loved that. I've been trying to do it again for him ever since.”",
+        "She had been standing in the corridor near the wall between Four and Five. Through the open door of Five she could see a metal soap dish jumping about on a shelf. There was a washbasin on each side of that wall.",
+        "You draw a line from the bells to the dish. Five minutes after Odile locked her door, something shook the wood beneath those basins. You ask the woman if you may copy the drawing of her son's face too."
+      ],
+      "choices": [
+        { "text": "Find out what the student heard.", "to": "hearing" },
+        { "text": "Ask the mother to show you the spot.", "to": "basins" }
+      ]
+    },
+    "early": {
+      "paragraphs": [
+        "Mrs Bell looks pleased. The woman with the baby looks doubtful. At twenty to twelve she was still in the dining car, trying to get the top off a bottle. She remembers distinctly that the soup had yet to arrive.",
+        "One of the sisters produces a large kitchen clock from behind a basket of bread. “We set this ten minutes fast so we'd never be late for anything,” she says. For a moment you think you have found the source of the trouble.",
+        "“Of course, we only brought it on board tonight. It's a present for our brother.” She turns the clock over. A card on the back wishes him a long and peaceful retirement. As you read it, an alarm goes off inside the basket.",
+        "By the time the sisters have worked out how to stop it, the baby is wide awake. His mother takes him towards the corridor, promising to show him something that made a much nicer noise earlier."
+      ],
+      "choices": [
+        { "text": "Follow them and listen.", "to": "basins" },
+        { "text": "Go back to the student's account.", "to": "hearing" }
+      ]
+    },
+    "summer": {
+      "paragraphs": [
+        "At five to twelve, according to the little book, the baby had already finished his milk. His mother had written the word “peace” beside the time and drawn a line under it twice.",
+        "“Are you quite sure you mean this month?” she asks. You notice that the column you used has a picture of a bucket and a little wooden boat above it. Outside, the first snow of the winter is beginning to mix with the rain.",
+        "Odile looks over your shoulder. “I once turned up for a concert a whole month early,” she says. “They were holding a competition for dogs in the hall. I gave out the prizes.” You wait for her to smile. She doesn't.",
+        "The mother closes her book. She has promised to show one of the sisters where a curious noise came from during supper. The student, meanwhile, has begun writing his own account of the evening on a paper bag."
+      ],
+      "choices": [
+        { "text": "Join the women in the corridor.", "to": "basins" },
+        { "text": "Hear what the student has to say.", "to": "hearing" }
+      ]
+    },
+    "hearing": {
+      "paragraphs": [
+        "At two, you ask everyone who heard the scrape to put up a hand. Six hands go up, including one belonging to the baby. His mother gently lowers it again. Three people heard the little noise at the end, and the student says it came from somewhere near his feet.",
+        "The student reads out a few lines he has written on a paper bag. “I went into Five when the bells rang. I put my ticket on the shelf. I looked for a blanket under the seat. That's all.” His hands are shaking so badly that you can hear the paper move.",
+        "Mrs Bell still believes he entered Four. She would be willing to put that in writing. Mr Pike says the railway will want a full account if a passenger is accused of theft. He takes a form from a drawer and carefully removes a dead fly from the fold.",
+        "You turn back a few pages in your notebook. Which door could Mrs Bell see? If her account fits the time of the noise, the student may have heard it from inside that room."
+      ],
+      "choices": [
+        { "text": "She saw Five. Ask him to show you the seat.", "to": "five", "requires": ["view", "bell"] },
+        { "text": "She saw Four. Accuse him of taking the violin.", "to": "accusation" },
+        { "text": "Ask the mother about the noise.", "to": "basins" },
+        { "text": "Speak to Mr Pike in private.", "to": "rules" }
+      ]
+    },
+    "five": {
+      "paragraphs": [
+        "You show Mrs Bell the bird in your notebook and remind her of the pictures on the doors. “The swallow belongs to Five. He went into his own room at ten to twelve, just before the dish began to shake. Mrs Bell can't have seen the door of Four from that chair.”",
+        "Mrs Bell draws a firm line through her cross. Then she turns to the student. “I'm sorry. I was so sure of the number that I didn't even notice the bird.” He accepts her apology with a little bow that nearly puts his nose in the soup.",
+        "In Five, he shows you a seat with a wooden lid. Inside, a length of heavy green canvas lies in folds. He picks up one corner. “I thought it was my blanket. I gave it a good pull. There was a funny noise and then it stuck. I thought I'd broken something.”",
+        "You touch the cloth. It's cold and stiff, with narrow white stripes across it at regular intervals. One end runs under the little table that holds the basin. A single bright red thread sticks out beside it."
+      ],
+      "choices": [
+        { "text": "Measure how much cloth he pulled out.", "to": "measure", "set": "cloth" },
+        { "text": "Get him a proper blanket first.", "to": "blankets" },
+        { "text": "Ask Odile about her violin.", "to": "music" }
+      ]
+    },
+    "measure": {
+      "paragraphs": [
+        "Your notebook is twenty centimetres long. You lay it against the cloth, moving it along until you reach the fifth white stripe. The student watches you work, then takes a folding ruler out of his pocket.",
+        "“I'm studying to be an engineer,” he explains. “I was hoping you wouldn't ask.” With his help you measure a full metre of loose cloth. Before he pulled it, he says, the end had been just visible under the table.",
+        "Two shallow lines run along the canvas. They are as far apart as the little metal feet on the bottom of a suitcase. You follow them with the ruler until it disappears under the basin. There, something quite solid stops it.",
+        "The student looks down at his ticket. “If I had known a blanket would cost this much trouble, I'd have worn my other coat as well.” He offers to get Mr Pike. You have time to check one more thing before anyone starts pulling."
+      ],
+      "choices": [
+        { "text": "Test whether the case travelled on the cloth.", "to": "model", "requires": ["view", "bell", "cloth", "scent"] },
+        { "text": "Look for marks inside Four.", "to": "second-look", "unless": "scent", "set": "scent" },
+        { "text": "Ask Mr Pike to bring the spare bedding.", "to": "blankets" },
+        { "text": "Find out what the violin means to Odile.", "to": "music" }
+      ]
+    },
+    "second-look": {
+      "paragraphs": [
+        "You ask Odile to show you exactly how she put the case away. She borrows a long box of flowers from one of the sisters and lays it under the seat. The flowers are meant for a retirement party. You promise to take good care of them.",
+        "“The broken catch was at this end, towards the washbasin,” she says, touching the end nearest Five. “There's a red ribbon holding it shut. A good pull on that ribbon and the whole thing opens.” She pushes the flowers a little further in.",
+        "A bitter smell rises from a dark thumbprint on the wood under the basin. You recognise it when Odile takes the flowers back. She uses an orange cream on her hands and had just put some on before handling the case. The mark lies beyond the point where she says she left it. She remembers touching only the leather.",
+        "You find a strip of bare wood beside your knee. The rest of the luggage box is lined with the same striped green cloth you saw in Five."
+      ],
+      "choices": [
+        { "text": "Compare the two boxes with your measurements.", "to": "model", "requires": ["view", "bell", "cloth", "scent"] },
+        { "text": "Ask Odile about her first violin.", "to": "music" }
+      ]
+    },
+    "model": {
+      "paragraphs": [
+        "On a dining table you build a little train out of two bread baskets, a folded menu and your scarf. The baskets are the seats. The menu makes a roof over the gap between them, where the washbasins stand. You lay the scarf through both baskets and put a salt pot on it.",
+        "The student pulls his end of the scarf. The salt pot disappears under the menu. “There,” you say. “That orange cream must have rubbed off the leather as the case passed under the edge in Four. That metre of cloth would take it right under the basins.”",
+        "Mr Pike brings out an old photograph of the carriage in winter. A man in thick gloves is pulling a pair of skis out from under a seat. The canvas was fitted so that long skis could be drawn out from either end. When the basins were added, the space below was left open.",
+        "By four in the morning, Mr Pike has spotted the case with his torch. A low wooden bar runs across the gap, just above the lid. You need to slide the case back into Four without pulling the ribbon against that bar. Mr Pike can slip a thin sheet of card over the loose catch to protect the ribbon. But the card will only reach halfway from either side. You remember how Odile put the case away."
+      ],
+      "choices": [
+        { "text": "Cover the catch from Four.", "to": "snag" },
+        { "text": "Slide the card in from Five.", "to": "shield" },
+        { "text": "Leave it for the railway staff at dawn.", "to": "quiet" }
+      ]
+    },
+    "shield": {
+      "paragraphs": [
+        "The end with the broken catch went towards the basin first. It must have travelled furthest, so you kneel in Five while Mr Pike slides the card along the top of the case. You shine his torch into the gap. A red loop rises against the card, then lies flat.",
+        "In Four, Odile takes hold of the green canvas with both hands. At your signal she pulls it towards her. The cloth slides back a few inches, carrying the case with it. Somewhere above your head, a metal dish begins to dance.",
+        "“That's it!” calls a voice in the corridor. The baby gives a shout of pure delight.",
+        "You hurry round to Four in time to see the last end of the case come out. A greasy orange thumbprint on the leather matches the mark on the wood. Odile opens the lid. For a minute she simply stands there, looking at her violin. “I was hoping to keep this out of the papers,” she says. “But if you do write about it, what will you say about the boy in Five?”"
+      ],
+      "choices": [
+        { "text": "Check the account with everyone before you write.", "to": "byline" },
+        { "text": "Offer to keep the whole thing private.", "to": "private" }
+      ]
+    },
+    "snag": {
+      "paragraphs": [
+        "You kneel in Four and hold the torch while Mr Pike slides a piece of card under the table. The narrow beam falls on a bright brass catch. It looks perfect. There isn't a piece of ribbon in sight.",
+        "Then you remember the order in which Odile put the case away. The damaged end went in first. You have been taking great care of the wrong end. As Mr Pike draws the card back, a short red thread falls out of the gap on the other side.",
+        "Odile puts a hand on his shoulder. “I'd rather wait for someone who can take that table apart.” Mr Pike agrees. He sends a message to the railway team working on the line. They can send someone down to the station before the train leaves.",
+        "There are a couple of hours left. One of the sisters has begun to collect the names of everyone who helped with supper. She would very much like you to spell hers correctly."
+      ],
+      "choices": [
+        { "text": "Stay with Odile until help arrives.", "to": "quiet" },
+        { "text": "Take your notebook to the kitchen.", "to": "supper" }
+      ]
+    },
+    "basins": {
+      "paragraphs": [
+        "The mother takes you to the middle of the carriage. Here the compartments have been built in pairs, with a washbasin on each side of a thin dividing wall. With the student's permission, she takes you inside Five. A little metal dish sits on a wooden shelf above the basin.",
+        "She runs a finger along its edge. The dish moves in a small circle before settling down. You recognise that odd metallic laugh, and so does the baby. He opens his mouth so wide that you can see a single tooth coming through.",
+        "“Something made it do that while I was giving him his milk,” she says. “I could feel it through the wall.” You tap on the wood. The sound travels into Four, where Odile taps back, twice.",
+        "The student joins you with both hands buried in his pockets. He asks whether you know where the spare blankets are kept. If he goes to Mr Pike himself, he says, the conductor might want to know what happened to the first one."
+      ],
+      "choices": [
+        { "text": "Help him find the spare blankets.", "to": "blankets" },
+        { "text": "Visit Odile next door.", "to": "music" },
+        { "text": "Sit down and listen for the sound again.", "to": "nap" }
+      ]
+    },
+    "rules": {
+      "paragraphs": [
+        "Mr Pike leads you to a tiny office where a thick book of railway rules occupies the only comfortable chair. He moves the book to the floor and invites you to sit down. On his desk are nine paper bags, each containing an apple and two biscuits.",
+        "“Breakfast is served at seven,” he explains. “If they clear the line at six, people will have to wait an hour.” He adds a third biscuit to one bag and writes the word “student” across the top.",
+        "You ask whether he believes the young man. Mr Pike thinks for a while. “I believe he's cold. I forgot to put a blanket in Five when we left. There's a form for that too.” He takes one from the bottom of a drawer and starts to fill it in.",
+        "Behind him hangs a photograph of the carriage when it was new. Long wooden skis stick out from under a seat. You wonder how on earth they managed to fit them in there."
+      ],
+      "choices": [
+        { "text": "Take a blanket to Five and examine the seat.", "to": "blankets" },
+        { "text": "Ask Odile about her childhood.", "to": "music" },
+        { "text": "Ask to borrow the comfortable chair for a nap.", "to": "nap" }
+      ]
+    },
+    "blankets": {
+      "paragraphs": [
+        "Mr Pike opens the cupboard where he keeps the spare bedding. Two grey blankets fall out, followed by a small red book. Inside the cover, a drawing shows a man putting his skis away under a seat. The tips of the skis vanish beneath a table and come out in the next room.",
+        "You take the book and a blanket to Five. The student wraps himself in the blanket and studies the drawing. Then he lifts his seat. He shows you how he pulled a metre of green cloth out from under the table, hoping to get warm.",
+        "According to the book, the cloth was used to move heavy luggage. You borrow a torch and shine it along the cloth. Under the table, just beyond your reach, a brass catch shines back. When you describe the small star on it to Odile, she sits down very suddenly.",
+        "She wants a railway worker to lift the table before anyone touches the case. Mr Pike arranges it for dawn. For the first time tonight, you feel how tired you are."
+      ],
+      "choices": [
+        { "text": "Keep Odile company until dawn.", "to": "quiet" },
+        { "text": "Write about the people who made supper.", "to": "supper" },
+        { "text": "Lie down until the railway team arrives.", "to": "nap" }
+      ]
+    },
+    "music": {
+      "paragraphs": [
+        "You find Odile in Four, tapping the wooden wall beside her bed. “Did you ever learn to play anything?” she asks. You tell her that you played a tree in a school play once. She considers this with a perfectly straight face. “A very good start for a violin.”",
+        "Her father made the instrument when he was a young man, long before she was born. He carved the little rest for her chin from the wood of an old pear tree. When she was ten, he gave her a choice between his violin and a writing desk.",
+        "“Some evenings, halfway through a very difficult piece, I think about that desk.” She rubs her tired eyes. “The papers always mention what the violin would cost to buy. I've never been able to work out what I'd do with the money.”",
+        "You look down at the first page of your notebook. It seems you have two stories about pears now, and in both of them someone would prefer you to leave out a number. From the corridor comes a request for an extra blanket."
+      ],
+      "choices": [
+        { "text": "Follow the request for a blanket.", "to": "blankets" },
+        { "text": "Gather stories for a piece about supper.", "to": "supper" }
+      ]
+    },
+    "nap": {
+      "paragraphs": [
+        "You set an alarm for twenty minutes and fold your coat into a pillow. For a while you can still hear the voices around you. Someone is looking for a ruler. Someone else wants to know whether the railway owns a proper set of tools.",
+        "In your dream, the prize pear is giving a press conference. It has brought along a lawyer, who insists that all questions must be submitted in writing. You have just thought of a really good one when your pocket begins to shake.",
+        "It takes you several seconds to remember where you are. The lights have been turned down and somebody has covered your feet with a blanket. There is a note on your knee in Mr Pike's careful handwriting. “They need a reporter in the dining car. Apparently there's been a disagreement about the soup.”",
+        "You can smell fresh bread. Your pillow, on the other hand, has reached exactly the right temperature."
+      ],
+      "choices": [
+        { "text": "Find out what happened to the soup.", "to": "supper" },
+        { "text": "Give yourself another five minutes.", "to": "asleep" }
+      ]
+    },
+    "quiet": {
+      "paragraphs": [
+        "You close your notebook and sit beside Odile in the corridor. She is trying to remember the names of all the stations on this line in order. She used to travel this way with her father, who could name them backwards as well.",
+        "At half past five, a railway worker arrives with a bag of tools and a surprising amount of snow in his hair. He takes one look under the seat and asks who has been moving the old ski cloth. The student slowly raises a hand. “I thought it was my blanket.”",
+        "Ten minutes later both washbasins have been lifted away, along with the top of the washstand. The green canvas runs through both luggage boxes, and there in the middle sits the violin case. When the student pulled the cloth in Five, he carried the case out of Four without ever opening its door.",
+        "The worker lifts it free. Odile checks the violin and asks the student to stay. “I'd like you to hear something before you go.” She looks at your notebook. You have a feeling the invitation depends on what you do with it."
+      ],
+      "choices": [
+        { "text": "Put the notebook in your bag and stay.", "to": "private" },
+        { "text": "Leave them alone and write about supper.", "to": "supper" }
+      ]
+    },
+    "byline": {
+      "paragraphs": [
+        "You read your account aloud in the dining car. Mrs Bell stops you at the word “saw”. She saw a brown coat and a ticket, she says. She only thought she saw the door of Four. The student asks you to include the fact that he had paid for a blanket. Mr Pike asks you to include the fact that he forgot it.",
+        "When you reach the part about the dish, the baby's mother gives a short demonstration. Nobody suggests a correction. Odile agrees to let you print her name. The student prefers to leave his out.",
+        "At six the wheels begin to turn. Your editor calls as the first pale light reaches the hills. “Have you got anything besides that pear?” On the page in front of you are a bird, two times and a sketch of a thumbprint. “Yes,” you say. “A violin travelled a metre last night on a train that stood still.”",
+        "Your story leads the morning paper, with your name just below the headline. You buy three copies. On the way home you buy a fourth for Mrs Bell, who has offered to check your spelling for the rest of your career."
+      ],
+      "ending": { "kind": "best", "titleTr": "İlk manşetin", "noteTr": "Saati, tanığın ifadesini ve izleri tek tek kontrol edip haberini yolcularla birlikte gözden geçirdin. O gece trende yazılmayı bekleyen başka haberler de vardı." }
+    },
+    "private": {
+      "paragraphs": [
+        "You close your bag and promise that the story of the violin will stay on the train. Mr Pike still has to write an official report. He borrows your pencil and retires to the dining car, where there is a good supply of biscuits.",
+        "Odile asks the student to choose a piece of music. He knows the names of exactly two, and one of them is the tune the washing machine plays at the end of a wash. He sings it very quietly.",
+        "She plays the tune back to him. She turns it into a march, then into a sad song. Finally she plays a dance so fast that you can hardly follow her fingers. In the corridor Mrs Bell begins to dance with an invisible partner. The student laughs until he has to take off his glasses.",
+        "As the train leaves Ardley, you get a message from your editor asking if anything unusual happened during the night. You think carefully before replying. “I heard a wonderful new piece of music. I'm afraid I don't know the name.”"
+      ],
+      "ending": { "kind": "good", "titleTr": "Küçük bir konser", "noteTr": "Keman sahibine kavuşunca olanları aranızda tutmayı seçtin ve küçük bir konser dinledin. Defterini yeniden açsaydın acaba sabahın nasıl geçerdi?" }
+    },
+    "supper": {
+      "paragraphs": [
+        "In the kitchen you discover that all three sisters claim to have made the soup. The eldest bought the vegetables, the youngest cut them, and the one in the middle stood over the pot for an hour. Each insists the other two should get the credit.",
+        "You collect a recipe from each sister and ask people what they usually eat when they can't sleep. Mrs Bell makes toast and cuts it into the shape of a house. Mr Pike eats a cold potato over the sink. He makes you promise to print the word “occasionally”.",
+        "As the train pulls away, a few notes of music travel down the corridor. Word has spread that the violin was found safe under a washstand. Odile gives you a tired wave from her doorway. You could go back and ask for details, but your editor has already accepted a different story.",
+        "On Sunday your story opens with the smell of onions in the dining car. A week later you receive a letter signed by all three sisters. They would like to clear up a small mystery. The onions were in a bag under your seat. The soup was made entirely of peas."
+      ],
+      "ending": { "kind": "good", "titleTr": "Üç tarif, bir çorba", "noteTr": "Yolcuların geceyi nasıl geçirdiğini dinledin ve pazar gazetesinde yazın çıktı. Kemanın izini sürseydin bambaşka bir haber bulabilirdin." }
+    },
+    "accusation": {
+      "paragraphs": [
+        "“He went into Four and took the violin,” you announce. A spoon hits the floor. You had imagined that making an important statement in public would feel rather good. Instead, you feel as if you have just stepped off a bus before it has stopped.",
+        "Mrs Bell asks the student to walk down the corridor again. From her chair she can see him open the door with the little swallow on it. Mr Pike reads out the number. Five. She can't see Four at all.",
+        "The student asks if you would like to come and look under his seat. He shows you some green cloth he pulled out while searching for a blanket. A railway worker later finds the violin under the washbasins, where the cloth had carried it. The door of Four stayed locked the whole time the case was moving.",
+        "You stand up again to apologise. The student accepts, provided you let him write the headline in your notebook. He thinks for a moment, then writes, “Local Reporter Finds Wrong Door in Very Narrow Corridor.” You leave it there."
+      ],
+      "ending": { "kind": "bad", "titleTr": "Yanlış kapı", "noteTr": "Bayan Bell’in hangi kapıyı görebildiğini hesaba katmadan öğrenciyi suçladın. Bir dahaki sefere kapılardaki resimler sana yol gösterebilir." }
+    },
+    "asleep": {
+      "paragraphs": [
+        "When you open your eyes, the hills are moving past the window and a small boy is trying to eat your press card. His mother rescues it, wipes it on her sleeve and hands it back with an apology.",
+        "The violin is safe. Apparently there was something clever about the seats, and somebody had to take a table apart. People keep trying to explain it to you, but each person starts at a different point. Nobody can agree on the time.",
+        "“You slept through the best bit,” Mrs Bell tells you. “She played for us. Even the baby kept quiet.” You look down at the soft corner of your card. The baby looks back with an expression of deep professional interest.",
+        "Your editor has left you a message. The owner of the prize pear has changed his mind. He would now like you to include its weight, its height and a photograph of the tree. You turn to a clean page and get back to work."
+      ],
+      "ending": { "kind": "bad", "titleTr": "Beş dakika daha", "noteTr": "Alarmı kapatıp yeniden uyuyunca hem sırrın çözülüşünü hem de konseri kaçırdın. Bir dahaki sefere yemekli vagondan gelen çağrıya kulak verebilirsin." }
+    },
+    "return-ticket": {
+      "paragraphs": [
+        "The paw prints end at a low window. Inside the station office, you find a row of photographs of the same grey cat on trains all over the hills. Under each photograph someone has written a date, a destination and the name of the person who brought the animal back.",
+        "The last photograph shows Mr Pike in a much larger pair of trousers. You are still studying it when he appears behind you. “She comes for the fish,” he says. “Then she falls asleep. Last winter she went all the way to the sea.”",
+        "You spend the night helping him sort the photographs and making a new collar from an old luggage label. The cat is returned to the warm office, the violin is found under a washbasin, and at six the train finally leaves Ardley.",
+        "A little later you reach into your bag for the remains of your breakfast. A warm grey paw comes out and gently closes the bag again. On your knee lies a label in your own handwriting. “Please check all bags before departure.”"
+      ],
+      "ending": { "kind": "strange", "titleTr": "Biletsiz yolcu", "noteTr": "Pati izlerini takip edip istasyonun en deneyimli yolcusuyla tanıştın. Peki, tasmasındaki sesle trende duyduğun ses neden bu kadar farklıydı?" }
+    }
+  },
+  "glossary": {
+    "ardley": "Ardley (dağlarda bir istasyon)",
+    "odile": "Odile (ünlü kemancının adı)",
+    "marsh": "Marsh (Odile’in soyadı)",
+    "pike": "Pike (kondüktörün soyadı)",
+    "pike's": "Bay Pike’ın",
+    "bell": "Bell (emekli öğretmenin soyadı), zil",
+    "bell's": "Bayan Bell’in",
+    "four": "dört, 4 numaralı kompartıman",
+    "five": "beş, 5 numaralı kompartıman",
+    "case": "kutu, kılıf (özellikle keman kutusu)",
+    "catch": "keman kutusunun mandalı",
+    "swallow": "kırlangıç",
+    "canvas": "kalın bez, branda",
+    "car": "vagon (dining car ifadesinde yemekli vagon)",
+    "dish": "küçük kap, sabunluk",
+    "conductor": "kondüktör, tren görevlisi",
+    "carriage": "vagon",
+    "line": "demir yolu hattı, çizgi, satır",
+    "believes": "inanıyor, sanıyor",
+    "lined": "kaplı, astarlanmış",
+    "bedding": "yatak takımları",
+    "scrape": "sürtünme sesi",
+    "cream": "el kremi",
+    "carriages": "vagonlar",
+    "card": "kart, karton",
+    "credit": "takdir, övgü",
+    "lies": "duruyor, bulunuyor",
+    "notes": "notalar",
+    "means": "ifade ediyor, anlamına geliyor",
+    "charge": "sorumluluk, yönetim",
+    "march": "marş",
+    "ruler": "cetvel",
+    "slip": "araya kaydırmak, usulca sokmak",
+    "prints": "izler, basar, yayımlar",
+    "pot": "tencere, küçük kap",
+    "seal": "mühür",
+    "collar": "tasma",
+    "tips": "uçlar",
+    "striped": "çizgili",
+    "toast": "kızarmış ekmek",
+    "belonging": "ait olan",
+    "broken": "bozuk, kırık",
+    "orange": "portakal, portakal kokulu, turuncu",
+    "rest": "dinlenmek, kalan kısım, dayanak"
+  },
+  "phrases": [
+    { "en": "a quarter to midnight", "tr": "gece yarısına çeyrek kala" },
+    { "en": "taken charge of", "tr": "sorumluluğunu üstlenmiş" },
+    { "en": "on and off", "tr": "ara ara, aralıklarla" },
+    { "en": "in writing", "tr": "yazılı olarak" },
+    { "en": "on the other hand", "tr": "öte yandan" },
+    { "en": "with a perfectly straight face", "tr": "hiç renk vermeden, son derece ciddi bir ifadeyle" },
+    { "en": "goes off", "tr": "(alarm) çalar" },
+    { "en": "at regular intervals", "tr": "düzenli aralıklarla" },
+    { "en": "take good care of", "tr": "özen göstermek, iyi bakmak" }
+  ]
+}
