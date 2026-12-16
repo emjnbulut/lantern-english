@@ -3,10 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadAll, wordCount, lengthOf, LEVELS } from "./lib.mjs";
 import { loadVideos } from "./video-content.mjs";
+import { loadGamebooks } from "./gamebook-content.mjs";
 
 const { stories, articles, dict, featured, errors } = loadAll();
 const { videos, errors: videoErrors } = loadVideos();
 errors.push(...videoErrors);
+const { gamebooks, errors: gamebookErrors } = loadGamebooks();
+errors.push(...gamebookErrors);
 if (errors.length) {
   console.error("Fix these errors first:\n" + errors.map((e) => " - " + e).join("\n"));
   process.exit(1);
@@ -32,8 +35,13 @@ const videoLibrary = videos.filter((v) => v.published !== false).map((v) => ({ .
   .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.title.localeCompare(b.title));
 fs.writeFileSync(path.join(ROOT, "data/videos.js"), banner + "window.LANTERN_VIDEOS = " + JSON.stringify(videoLibrary) + ";\n");
 
+const gamebookLibrary = gamebooks.map((g) => ({ ...g, glossary: lowerKeys(g.glossary) }))
+  .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.title.localeCompare(b.title));
+fs.writeFileSync(path.join(ROOT, "data/gamebooks.js"), banner + "window.LANTERN_GAMEBOOKS = " + JSON.stringify(gamebookLibrary) + ";\n");
+
 const kb = (f) => (fs.statSync(path.join(ROOT, f)).size / 1024).toFixed(0) + " KB";
 console.log(`library: ${stories.length} stories, ${articles.length} articles (${kb("data/library.js")})`);
 console.log(`featured: ${Object.values(featured).reduce((n, a) => n + a.length, 0)} picks across ${Object.keys(featured).length} levels`);
 console.log(`dict: ${Object.keys(compactDict).length} entries (${kb("data/dict.js")})`);
+console.log(`gamebooks: ${gamebookLibrary.length} (${kb("data/gamebooks.js")})`);
 console.log(`videos: ${videoLibrary.length} published, ${videos.length - videoLibrary.length} unpublished (${kb("data/videos.js")})`);

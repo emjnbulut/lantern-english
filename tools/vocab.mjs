@@ -2,13 +2,15 @@
 // Usage: node tools/vocab.mjs [--json out.json]   (sorted by frequency, proper nouns excluded)
 import fs from "node:fs";
 import { loadAll, Lemma } from "./lib.mjs";
+import { loadGamebooks, gamebookTexts } from "./gamebook-content.mjs";
 
 const { stories, articles, dict } = loadAll();
 const freq = new Map();
 const lowerSeen = new Set();
 const capOnly = new Map();
-for (const t of [...stories, ...articles]) {
-  for (const p of t.paragraphs || []) {
+const texts = [...stories, ...articles].map((t) => t.paragraphs || []).concat(loadGamebooks().gamebooks.map(gamebookTexts));
+for (const paragraphs of texts) {
+  for (const p of paragraphs) {
     const words = p.match(Lemma.WORD_RE) || [];
     for (const raw of words) {
       const n = Lemma.normalize(raw);

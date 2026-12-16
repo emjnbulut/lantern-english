@@ -133,3 +133,44 @@ Rules:
   If a word has two common parts of speech, use e.g. `"isim/fiil"` and give both meanings.
 - `tr`: 1–3 most common meanings, comma separated, short (max ~60 chars). Most common meaning first.
 - Contractions/function words get entries too (`don't`, `i'm`, `the`, `of`).
+
+## Interactive stories ("Sen Seç") — `content/gamebooks/<id>.json`
+
+Branching stories where the reader chooses what happens next. Separate collection on `#play`, bundled as
+`window.LANTERN_GAMEBOOKS` in `data/gamebooks.js`; not in the library, recommendations or `lantern.bookmarks`.
+Check with `node tools/gamebook-check.mjs <id>` (schema, graph, endings, dictionary gaps; must print OK).
+
+```json
+{
+  "id": "the-lighthouse-key", "type": "gamebook", "title": "The Lighthouse Key",
+  "author": "Lantern Original", "level": "A2", "genre": "adventure",
+  "summaryTr": "Spoilersız 1-2 cümle.",
+  "roleTr": "Sen ... (okurun kim olduğunu anlatan tek Türkçe cümle).",
+  "start": "arrival",
+  "nodes": {
+    "arrival": {
+      "paragraphs": ["Second-person scene text (\"You ...\"), 35-320 words per scene."],
+      "choices": [
+        { "text": "Ask the fisherman about the lamp.", "to": "harbour" },
+        { "text": "Take the old notebook with you.", "to": "tower", "set": "notebook" },
+        { "text": "Read the keeper's notes again.", "to": "notes", "requires": "notebook" },
+        { "text": "Go back to the café.", "to": "cafe", "unless": "storm" }
+      ]
+    },
+    "safe-harbour": {
+      "paragraphs": ["..."],
+      "ending": { "kind": "best", "titleTr": "Işık yeniden yandı", "noteTr": "Kısa Türkçe yorum: bu sona neden ulaştın." }
+    }
+  },
+  "glossary": { "keeper": "fener bekçisi" },
+  "phrases": [{ "en": "run out of", "tr": "tükenmek, bitmek" }]
+}
+```
+
+Rules
+- Scenes: 1-4 plain paragraphs, 35-320 words. No headings or markup. A scene has either `choices` (1-4) or an `ending`, never both.
+- Choices are short English sentences (max 22 words) — readers may say them aloud to choose. Flags: `set` adds flags, `requires` shows the choice only when all flags are present, `unless` hides it when any is present (string or array, kebab-case).
+- Endings: `kind` is `best`, `good`, `bad` or `strange`; at least one `best` and one `bad`. The shortest path to a `best` ending needs >= 6 choices.
+- Every scene must be reachable; no reachable state may be a dead end or trap the reader in a loop.
+- Total words per level: A1 1500-3500, A2 2200-4500, B1 3500-6500, B2 4500-8000, C1/C2 5000-9000. Endings: >= 4 (A1/A2) or >= 5.
+- Every word form must resolve in the dictionary or the gamebook's `glossary` (names too): the check lists gaps.
