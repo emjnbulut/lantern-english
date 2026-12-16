@@ -223,7 +223,7 @@ function mount(el, opts) {
     camera.aspect = aspect;
     camera.fov = aspect < 1 ? 58 : 42;
     camera.updateProjectionMatrix();
-    baseCam.set(aspect < 1.6 ? 0.6 : 0, 3.1 + Math.max(0, 1.6 - aspect) * 1.2, 13.5 + Math.max(0, 1.9 - aspect) * 9);
+    baseCam.set(aspect < 1.6 ? 0.4 : 0, 3.1 + Math.max(0, 1.6 - aspect) * 0.8, 13.5 + Math.max(0, 1.9 - aspect) * 4.5);
     if (reduced) draw(0);
   }
   const baseCam = new THREE.Vector3(0, 3.1, 13.5);
